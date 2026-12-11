@@ -15,6 +15,7 @@ Distilled from the CORE CLASS guide "감각적인 웹사이트를 만드는 레�
 4. Respect `prefers-reduced-motion`.
 5. Report tested and untested items separately. Do not claim a result that was not run.
 6. Pages must pass the unslop step (section 8) before delivery.
+7. No design work before the reference log (section 2) is filled. Passing `qa_check.py` and `slop_scan.py` proves a page is clean, not that it has a design direction. If the galleries could not be opened, say so in the report instead of skipping silently.
 
 ## 0. Discover existing skills first (find-skills)
 
@@ -51,6 +52,20 @@ Run searches for the project's actual need (stack, page type, a11y, SEO). If not
 | Effects and code | Codrops, React Bits, 21st.dev, Magic UI, Uiverse, ThreeUI | see `references/sites.md` |
 
 Details, verified facts and known access limits for each site are in `references/sites.md`. Treat anything marked "unverified" there as a hypothesis to check, not a fact.
+
+### Reference log (required before any layout or styling)
+
+Open the galleries in a browser and fill this. Screenshots or entry names count as evidence; memory does not.
+
+```
+Page type:        e.g. small studio landing, product hero, booking flow
+Entries viewed:   5+ names with the gallery they came from
+Repeated rules:   only rules seen in 3+ entries, each with the entries that show it
+Applied as:       rule -> what it became on this page
+Not used:         rules seen but rejected, and why (assets missing, wrong tone, too heavy)
+```
+
+Example (pilates sample in `docs/samples/studio-after.html`): 14 Supahero heroes plus Fitlab from Codrops Webzibition gave "oversized type owns the first screen", "line art instead of stock photo", "one loud accent", "pill nav", "live info card in a hero corner".
 
 ## 3. Choose an effect (STEP 02 protocol)
 
@@ -106,6 +121,7 @@ It flags: missing viewport meta, missing `lang`, images without alt or size, hov
 ## 7. Report format
 
 ```
+References:      entries viewed, repeated rules, how each was applied (from the reference log)
 Changed files:   list
 How to run:      command or "open index.html"
 Tested:          what was actually run, on which viewport

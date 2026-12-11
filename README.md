@@ -7,7 +7,7 @@ Based on the CORE CLASS guide "감각적인 웹사이트를 만드는 레퍼런�
 ## Install
 
 ```bash
-npx skills add <your-github-user>/webdesign-reference-playbook -g -y
+npx skills add aidopro/webdesign-reference-playbook -g -y
 ```
 
 Or copy this folder to `~/.claude/skills/webdesign-reference-playbook`.
@@ -39,3 +39,7 @@ Some reference sites returned only metadata when fetched (GDWEB, Refero, Supaher
 ## License
 
 MIT
+
+## Showcase
+
+`docs/index.html` is a single-file Before/After page that scores two sample pages live in the browser with the same checks as the scripts. Enable GitHub Pages (Settings, Pages, branch `main`, folder `/docs`) to publish it.

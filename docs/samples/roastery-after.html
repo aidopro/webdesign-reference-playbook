@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시 로스터리 | 당일 로스팅 원두</title>
+<meta name="description" content="가상의 예시 로스터리 소개 페이지. 원두 3종과 로스팅 요일, 매장 위치.">
+<style>
+:root{--bg:#fbf6ee;--ink:#231a12;--acc:#b4531f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;word-break:keep-all}
+.hero{max-width:720px;margin:0 auto;padding:32px 20px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:0 0 12px}
+img{max-width:100%;height:auto;border-radius:10px}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:10px;transition:transform .25s ease-out}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px)}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--acc);color:#fff;border-radius:999px;text-decoration:none;font-weight:700}
+.btn:focus-visible{outline:3px solid #231a12;outline-offset:3px}
+.in{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="hero in">
+<h1>화·금 로스팅, 그날 볶은 원두만 매장에 둡니다</h1>
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='180'%3E%3Crect width='600' height='180' fill='%23c98f5a'/%3E%3C/svg%3E" alt="로스팅 직후 갈색 원두" width="600" height="180">
+<div class="card">원두는 산미형, 균형형, 고소형 3종. 100g 단위로 소분해 팝니다.</div>
+<a class="btn" href="#order">원두 예약하기</a>
+</main>
+</body>
+</html>

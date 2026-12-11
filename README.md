@@ -41,6 +41,6 @@ Some reference sites returned only metadata when fetched (GDWEB, Refero, Supaher
 
 MIT
 
-## Showcase
+## Showcase site
 
-`docs/index.html` is a single-file Before/After page that scores two sample pages live in the browser with the same checks as the scripts. Enable GitHub Pages (Settings, Pages, branch `main`, folder `/docs`) to publish it.
+`docs/index.html` is the intro site: archive overview, hero archetypes A–G, a searchable explorer of all archived components (deps, tech, props, one-click install command), live Before/After scoring, an interactive 100-point rubric, and a license map. It is generated: edit `docs/_template.html` or the archive notes, then run `python3 scripts/build_site.py`. Enable GitHub Pages (Settings, Pages, branch `main`, folder `/docs`) to publish it.

@@ -53,10 +53,13 @@ Run searches for the project's actual need (stack, page type, a11y, SEO). If not
 
 **Archive first, never reopen the sites.** The sites were analyzed once and the findings are stored in `references/archive/` (start with its `README.md`). Use those notes as the source of truth. Reopen a site only if the user asks for a refresh or a needed fact is marked `UNKNOWN` and matters for the task; then update the archive and its snapshot date. Notes older than 90 days may be stale for counts, plans and component lists.
 
-- `archive/design-galleries.md`: Supahero, Webzibition, GDWEB, Refero (structure, taxonomy, hero archetypes)
-- `archive/component-libraries.md`: React Bits, Magic UI, 21st.dev, Uiverse, ThreeUI (install, props, licenses)
+- `archive/design-galleries.md`: Supahero hero archetypes A–G, Webzibition trends, GDWEB taxonomy and jury criteria, Refero flow checklists
+- `archive/react-bits.md`: all 221 React Bits components (deps, tech, key props, license)
+- `archive/magic-ui.md`: all 78 Magic UI components (deps, props, landing recipe, license)
+- `archive/other-libraries.md`: 21st.dev terms, Uiverse, ThreeUI plans
 - `archive/codrops-effects.md`: effect ideas in neutral terms, with a licensing warning
 - `archive/pick-by-goal.md`: goal to reference and effect, plus a license quick map
+- `archive/review-rubric.md`: 100-point self-review based on Korean award jury criteria; report the score
 
 `references/sites.md` keeps the short catalog and URLs.
 
@@ -128,6 +131,7 @@ It flags: missing viewport meta, missing `lang`, images without alt or size, hov
 ## 7. Report format
 
 ```
+Rubric score:    xx/100 from archive/review-rubric.md, one line of evidence per area
 References:      entries viewed, repeated rules, how each was applied (from the reference log)
 Changed files:   list
 How to run:      command or "open index.html"

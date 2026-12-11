@@ -1,6 +1,6 @@
 # Reference archive (analyzed once, stored here)
 
-Snapshot date: 2026-12-12. Method: each site and its sub-pages were read once; the findings were rewritten as notes. No page text, images, or source code was copied.
+Snapshot date: 2026-12-12 (second, deeper pass in a real browser; registries read for every component). Method: each site and its sub-pages were read once; the findings were rewritten as notes. No page text, images, or source code was copied.
 
 ## Rule for the agent
 
@@ -13,10 +13,13 @@ Snapshot date: 2026-12-12. Method: each site and its sub-pages were read once; t
 
 | File | Covers |
 |---|---|
-| `design-galleries.md` | Supahero, Codrops Webzibition, GDWEB, Refero: structure, taxonomy, what to learn |
-| `component-libraries.md` | React Bits, Magic UI, 21st.dev, Uiverse, ThreeUI: catalogs, install, parameters, licenses, caveats |
-| `codrops-effects.md` | Codrops demos: effect principles written from scratch, licensing warning |
-| `pick-by-goal.md` | Decision table: page goal to reference and effect |
+| `design-galleries.md` | Supahero hero archetypes A–G, Webzibition tag trends, GDWEB taxonomy and jury criteria, Refero taxonomy and flow checklists |
+| `react-bits.md` | all 221 React Bits components: deps, tech, key props, Korean notes, license |
+| `magic-ui.md` | all 78 Magic UI components: deps, tech, props, landing recipe, license |
+| `other-libraries.md` | 21st.dev terms, Uiverse, ThreeUI plans and rules |
+| `codrops-effects.md` | Codrops effect ideas in neutral terms, licensing warning |
+| `pick-by-goal.md` | goal to reference and effect, license quick map |
+| `review-rubric.md` | 100-point self-review based on GDWEB jury criteria |
 
 ## Confidence labels
 

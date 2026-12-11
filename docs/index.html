@@ -3,141 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>같은 페이지, 두 번 만들었다 | Web Design Reference Playbook</title>
-<meta name="description" content="같은 가게 소개 페이지를 스킬 없이, 스킬 적용으로 두 번 만들고 점수를 이 화면에서 바로 계산해 비교하는 쇼케이스.">
+<title>Web Design Reference Playbook | 레퍼런스를 외워 둔 웹디자인 스킬</title>
+<meta name="description" content="갤러리 4곳과 컴포넌트 라이브러리 6곳을 한 번 분석해 저장한 Claude 스킬. 히어로 7유형, 컴포넌트 221+78개 카탈로그, 100점 검수표.">
 <style>
-:root{
-  --bg:#0e0f0c; --ink:#f2efe6; --mute:#a9a799; --line:#2a2c25; --card:#161812;
-  --acc:#d7ff3f; --acc-ink:#12140a; --bad:#ff6b57; --warn:#ffc247; --ok:#7be0a4;
-  --pad:clamp(20px,5vw,64px);
-}
+:root{--bg:#0c0d0a;--ink:#f3f1e8;--mute:#a3a194;--line:#272922;--card:#14160f;--card2:#1b1e15;--acc:#d7ff3f;--acc-ink:#11130a;--bad:#ff6b57;--warn:#ffc247;--ok:#7be0a4;--pad:clamp(20px,5vw,64px);--r:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-  line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* nav */
-header.top{position:sticky;top:0;z-index:20;background:rgba(14,15,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
-.brand{font-weight:700;letter-spacing:.02em;font-size:15px;text-decoration:none}
+header.top{position:sticky;top:0;z-index:30;background:rgba(12,13,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.brand{font-weight:800;font-size:15px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
 .brand b{color:var(--acc)}
-nav.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.menu a{padding:10px 12px;font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
-@media (hover:hover) and (pointer:fine){nav.menu a:hover{color:var(--ink);background:var(--card)}}
+nav.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px;color:var(--mute);text-decoration:none;border-radius:999px;white-space:nowrap}
+nav.menu a.pill{background:var(--acc);color:var(--acc-ink);font-weight:700;margin-left:6px}
+@media (hover:hover) and (pointer:fine){nav.menu a:not(.pill):hover{color:var(--ink);background:var(--card)}}
+@media (max-width:760px){nav.menu a:not(.pill){display:none}}
 
-/* hero */
-.hero{padding:clamp(56px,10vw,120px) 0 clamp(40px,6vw,72px)}
-.eyebrow{font-size:13px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
-h1{font-size:clamp(32px,7.2vw,76px);line-height:1.12;margin:16px 0 20px;letter-spacing:-.02em;font-weight:800}
-h1 .l{display:block;opacity:0;filter:blur(14px);transform:translateY(14px);animation:lineIn .9s cubic-bezier(.2,.7,.2,1) forwards}
-h1 .l:nth-child(2){animation-delay:.18s}
+main{overflow-x:clip}
+.hero{padding:clamp(48px,9vw,110px) 0 clamp(36px,5vw,64px);position:relative}
+.hero::before{content:"";position:absolute;inset:-120px 0 auto;height:520px;background:radial-gradient(600px 300px at 30% 30%,rgba(215,255,63,.10),transparent 70%);pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(40px,9.4vw,124px);line-height:1;margin:18px 0 26px;letter-spacing:-.035em;font-weight:900}
+h1 .l{display:block;opacity:0;transform:translateY(22px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .l:nth-child(2){animation-delay:.12s} h1 .l:nth-child(3){animation-delay:.24s}
 h1 em{font-style:normal;color:var(--acc)}
-@keyframes lineIn{to{opacity:1;filter:none;transform:none}}
-.lead{max-width:640px;color:var(--mute);font-size:clamp(16px,2.2vw,19px);margin:0 0 28px}
+@keyframes up{to{opacity:1;transform:none}}
+.lead{max-width:640px;color:var(--mute);font-size:clamp(16px,2.1vw,19px);margin:0 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
 .btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)} .btn{transition:transform .2s ease-out}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;max-width:640px}
-.stat{border-top:1px solid var(--line);padding-top:12px}
-.stat b{display:block;font-size:clamp(24px,4vw,34px);color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+@media (hover:hover) and (pointer:fine){.btn{transition:transform .2s ease-out}.btn:hover{transform:translateY(-2px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-top:1px solid var(--line);padding-top:14px}
+.stat b{display:block;font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:900}
 .stat span{font-size:13px;color:var(--mute)}
 
-/* sections */
-section{padding:clamp(44px,7vw,88px) 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
-.sec-head .n{color:var(--acc);font-size:14px;letter-spacing:.12em}
-h2{font-size:clamp(24px,4.4vw,40px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
-.sub{color:var(--mute);max-width:680px;margin:0 0 28px}
+section{padding:clamp(52px,8vw,96px) 0;border-top:1px solid var(--line)}
+.sh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.sh .n{color:var(--acc);font-size:14px;letter-spacing:.12em}
+h2{font-size:clamp(28px,5vw,52px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;font-weight:850}
+.sub{color:var(--mute);max-width:720px;margin:0 0 30px}
+code{background:#1d2017;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em}
+
+/* archive steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .k{font-size:13px;color:var(--acc);letter-spacing:.12em}
+.step h3{margin:6px 0 8px;font-size:20px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.files{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.file{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.file b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--acc)}
+.file span{color:var(--mute)}
+
+/* archetypes */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mock{height:150px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.mock i{position:absolute;display:block;border-radius:3px}
+.ac .t{padding:14px 16px 16px}
+.ac .t b{font-size:17px}
+.ac .t .tag{font-size:12px;color:var(--acc);letter-spacing:.1em}
+.ac .t p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.ac .t small{display:block;margin-top:8px;font-size:13px;color:var(--ink)}
+
+/* explorer */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:0 18px;font:inherit;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.count{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.row:nth-child(even){background:var(--card2)}
+.row:last-child{border-bottom:0}
+.row .nm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700}
+.row .meta{font-size:12px;color:var(--mute);margin-top:2px}
+.row .note{font-size:15px}
+.row .props{font-size:12px;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:3px;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bd{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace}
+.bd.gl{border-color:#ff9b5755;color:#ffb37f}
+.bd.free{border-color:#7be0a455;color:var(--ok)}
+.bd.rm{border-color:#d7ff3f44;color:var(--acc)}
+@media (max-width:700px){.row{grid-template-columns:1fr}.row .cp{justify-self:start}}
+.more{margin-top:14px;text-align:center}
 
 /* demo */
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{background:transparent;color:var(--mute);border:0;padding:0 18px;min-height:44px;font-size:15px;cursor:pointer;font-family:inherit}
+.seg button{background:transparent;color:var(--mute);border:0;padding:0 18px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);font-weight:700}
-.duo{display:grid;grid-template-columns:1fr;gap:20px}
-@media (min-width:900px){.duo{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:920px){.duo{grid-template-columns:1fr 1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
-.panel-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.tag{font-size:13px;letter-spacing:.12em;font-weight:700}
-.tag.b{color:var(--bad)} .tag.a{color:var(--acc)}
-.score{font-size:34px;font-weight:800;line-height:1}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tag2{font-size:13px;letter-spacing:.12em;font-weight:700}
+.tag2.b{color:var(--bad)} .tag2.a{color:var(--acc)}
+.score{font-size:34px;font-weight:900;line-height:1}
 .score small{font-size:14px;color:var(--mute);font-weight:500}
-.frame-wrap{background:#222;padding:12px;display:flex;justify-content:center}
-.frame-wrap iframe{width:100%;height:340px;border:0;background:#fff;border-radius:6px;transition:max-width .3s}
-.frame-wrap.mobile iframe{max-width:375px}
-ul.checks{list-style:none;margin:0;padding:8px 16px 4px}
-ul.checks li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fw{background:#202219;padding:12px;display:flex;justify-content:center}
+.fw iframe{width:100%;height:320px;border:0;background:#fff;border-radius:6px;transition:max-width .3s}
+.fw.mobile iframe{max-width:375px}
+ul.checks{list-style:none;margin:0;padding:6px 16px}
+ul.checks li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.checks li:last-child{border-bottom:0}
 .lv{font-size:12px;font-weight:800;border-radius:6px;text-align:center;padding:2px 0;height:fit-content;margin-top:3px}
-.lv.PASS{background:rgba(123,224,164,.14);color:var(--ok)}
-.lv.WARN{background:rgba(255,194,71,.14);color:var(--warn)}
-.lv.FAIL{background:rgba(255,107,87,.16);color:var(--bad)}
-.ck b{display:block}
-.ck span{color:var(--mute)}
-details{border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:14px 16px;min-height:48px;font-weight:600;font-size:15px}
-textarea{display:block;width:100%;min-height:260px;background:#0b0c09;color:#d9e2c2;border:0;border-top:1px solid var(--line);padding:14px 16px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
+.lv.PASS{background:rgba(123,224,164,.14);color:var(--ok)} .lv.WARN{background:rgba(255,194,71,.14);color:var(--warn)} .lv.FAIL{background:rgba(255,107,87,.16);color:var(--bad)}
+.ck b{display:block} .ck span{color:var(--mute)}
+details.src{border-top:1px solid var(--line)}
+details.src summary{cursor:pointer;padding:14px 16px;min-height:48px;font-weight:600}
+textarea{display:block;width:100%;min-height:240px;background:#0a0b08;color:#d9e2c2;border:0;border-top:1px solid var(--line);padding:14px 16px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.note{font-size:13px;color:var(--mute)}
 
-/* steps */
-.steps{display:grid;grid-template-columns:1fr;gap:14px;counter-reset:s}
-@media (min-width:700px){.steps{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.step .k{color:var(--acc);font-size:13px;letter-spacing:.12em}
-.step h3{margin:6px 0 6px;font-size:19px}
-.step p{margin:0;color:var(--mute);font-size:15px}
-code{background:#1d1f17;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+/* rubric */
+.rub{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+@media (max-width:900px){.rub{grid-template-columns:1fr}}
+.area{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 16px 12px;margin-bottom:12px}
+.area h3{font-size:16px;margin:10px 0 4px;display:flex;justify-content:space-between}
+.area label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.area label:first-of-type{border-top:0}
+.area input{width:20px;height:20px;accent-color:var(--acc);margin-top:3px}
+.area label span small{display:block;color:var(--mute);font-size:13px}
+.area label em{font-style:normal;color:var(--mute);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.meter{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.meter b{font-size:72px;line-height:1;font-weight:900;display:block}
+.bar{height:10px;background:#23261c;border-radius:99px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease-out}
+.verdict{font-weight:700}
 
-/* refs */
-.refs{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:700px){.refs{grid-template-columns:1fr 1fr}}
-.ref{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card);min-height:76px}
-.ref b{display:block}
-.ref span{color:var(--mute);font-size:14px}
-.ref i{font-style:normal;color:var(--acc)}
-@media (hover:hover) and (pointer:fine){.ref{transition:border-color .2s,transform .2s ease-out}.ref:hover{border-color:var(--acc);transform:translateY(-3px)}}
-.grp{margin:28px 0 10px;font-size:14px;letter-spacing:.1em;color:var(--mute)}
+/* license */
+table.lic{width:100%;border-collapse:collapse;font-size:15px}
+table.lic th,table.lic td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.lic th{font-size:13px;color:var(--mute);font-weight:600}
+.ok{color:var(--ok)} .no{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 
-/* install */
-.install{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.install code{background:#0b0c09;font-size:14px;padding:12px 14px;border-radius:10px;overflow-x:auto;max-width:100%;white-space:nowrap}
-
-/* faq */
+.install{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.install code{background:#0a0b08;font-size:14px;padding:12px 14px;border-radius:10px;overflow-x:auto;max-width:100%;white-space:nowrap}
 .faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+.faq summary{cursor:pointer;padding:16px;min-height:52px;font-weight:600}
 .faq p{margin:0;padding:0 16px 16px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:36px 0 64px;color:var(--mute);font-size:14px}
 
-footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mute);font-size:14px}
-
-/* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-  h1 .l{opacity:1;filter:none;transform:none}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,h1 .l{opacity:1;transform:none}}
 </style>
-<noscript><style>.rv{opacity:1;transform:none}h1 .l{opacity:1;filter:none;transform:none;animation:none}</style></noscript>
+<noscript><style>.rv,h1 .l{opacity:1;transform:none;animation:none}</style></noscript>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">WEB DESIGN <b>PLAYBOOK</b></a>
     <nav class="menu" aria-label="주요 메뉴">
-      <a href="#demo">비교</a>
-      <a href="compare.html">필라테스 예시</a>
-      <a href="#flow">작업 순서</a>
-      <a href="#refs">레퍼런스</a>
-      <a href="#install">설치</a>
-      <a href="#faq">FAQ</a>
+      <a href="#archive">아카이브</a>
+      <a href="#heroes">히어로 7유형</a>
+      <a href="#explorer">컴포넌트</a>
+      <a href="#demo">점수 비교</a>
+      <a href="#rubric">검수표</a>
+      <a href="compare.html">예시 사이트</a>
+      <a class="pill" href="#install">설치</a>
     </nav>
   </div>
 </header>
@@ -145,117 +182,145 @@ footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mute);fo
 <main id="top">
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow mono">Before / After</div>
-    <h1><span class="l">같은 페이지를 두 번 만들었다.</span><span class="l">한쪽에만 <em>스킬</em>을 썼다.</span></h1>
-    <p class="lead">아래 두 페이지는 같은 예시 로스터리를 소개한다. 점수는 서버 없이 이 화면에서 소스를 읽어 바로 계산한다. 코드를 고치면 점수도 같이 바뀐다.</p>
+    <div class="eyebrow mono">Claude Skill · Web design</div>
+    <h1><span class="l">레퍼런스를</span><span class="l"><em>외워 둔</em></span><span class="l">웹디자인 스킬.</span></h1>
+    <p class="lead">갤러리 4곳과 컴포넌트 라이브러리 6곳을 한 번 깊게 분석해 스킬 안에 노트로 저장했다. 페이지를 만들 때마다 사이트를 다시 열지 않고, 저장된 유형·컴포넌트·라이선스·검수 기준을 바로 꺼내 쓴다.</p>
     <div class="cta">
-      <a class="btn pri" href="#demo">직접 비교하기</a>
-      <a class="btn" href="#install">스킬 설치</a>
+      <a class="btn pri" href="#explorer">컴포넌트 찾아보기</a>
+      <a class="btn" href="https://github.com/aidopro/webdesign-reference-playbook">GitHub 저장소 ↗</a>
     </div>
-    <div class="stats" id="heroStats" aria-live="polite">
-      <div class="stat"><b id="sB">–</b><span>스킬 없이</span></div>
-      <div class="stat"><b id="sA">–</b><span>스킬 적용</span></div>
-      <div class="stat"><b>10곳</b><span>참고한 레퍼런스</span></div>
+    <div class="stats">
+      <div class="stat"><b class="mono">221</b><span>React Bits 컴포넌트 분석</span></div>
+      <div class="stat"><b class="mono">78</b><span>Magic UI 컴포넌트 분석</span></div>
+      <div class="stat"><b class="mono">7</b><span>히어로 유형 (A–G)</span></div>
+      <div class="stat"><b class="mono">100</b><span>점 만점 검수표</span></div>
     </div>
   </div>
 </div>
 
+<section id="archive">
+  <div class="wrap">
+    <div class="sh rv"><span class="n mono">01</span><h2>한 번 분석하고, 계속 꺼내 쓴다</h2></div>
+    <p class="sub rv">원본 문구·이미지·코드는 담지 않았다. 직접 보고 정리한 관찰, 공개 레지스트리에서 확인한 의존성과 props 이름, 라이선스 원문을 읽고 요약한 조건만 저장했다.</p>
+    <div class="steps">
+      <div class="step rv"><div class="k mono">STEP 01</div><h3>실제 브라우저로 분석</h3><p>갤러리는 썸네일을 보고 반복 패턴을 기록. 라이브러리는 컴포넌트마다 레지스트리를 읽어 의존성·렌더링 방식·움직임 감소 대응을 확인.</p></div>
+      <div class="step rv"><div class="k mono">STEP 02</div><h3>노트로 저장</h3><p><code>references/archive/</code>에 7개 파일로 정리. 확인 못 한 항목은 UNKNOWN으로 남겨 추측을 막는다.</p></div>
+      <div class="step rv"><div class="k mono">STEP 03</div><h3>매번 불러와 사용</h3><p>사이트는 사용자가 새로고침을 요청하거나, 꼭 필요한 정보가 비어 있을 때만 다시 연다. 다시 열면 아카이브와 날짜를 갱신한다.</p></div>
+    </div>
+    <div class="files rv">
+      <div class="file"><b>design-galleries.md</b><span>히어로 7유형, GDWEB 분류·심사 기준, Refero 흐름 체크리스트</span></div>
+      <div class="file"><b>react-bits.md</b><span>221개 전체: 의존성, 기술, 주요 props</span></div>
+      <div class="file"><b>magic-ui.md</b><span>78개 전체 + 랜딩페이지 조합법</span></div>
+      <div class="file"><b>other-libraries.md</b><span>21st.dev 약관, Uiverse, ThreeUI 요금</span></div>
+      <div class="file"><b>codrops-effects.md</b><span>효과 아이디어와 사용 제한</span></div>
+      <div class="file"><b>pick-by-goal.md</b><span>목적별 선택표, 라이선스 요약</span></div>
+      <div class="file"><b>review-rubric.md</b><span>100점 자체 검수표</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="wrap">
+    <div class="sh rv"><span class="n mono">02</span><h2>첫 화면은 7가지 유형으로 정리된다</h2></div>
+    <p class="sub rv">히어로 갤러리 200여 개를 훑어 반복되는 구조를 7개로 묶었다. 그림은 구조만 보여주는 도식이다. 공통 규칙: 제목 두 줄 이내, 주요 버튼 하나, 첫 화면 안에 신뢰 요소 하나, 강조색은 버튼과 한 곳에만.</p>
+    <div class="arch" id="arch"></div>
+  </div>
+</section>
+
+<section id="explorer">
+  <div class="wrap">
+    <div class="sh rv"><span class="n mono">03</span><h2>컴포넌트 탐색기</h2></div>
+    <p class="sub rv">스킬에 저장된 컴포넌트 전체다. 이름·용도로 검색하고, 의존성 없음이나 WebGL 여부로 거를 수 있다. 설치 명령은 버튼 하나로 복사된다. React Bits 이름 변환이 어긋나는 일부 항목은 사이트에서 이름을 확인해야 한다.</p>
+    <div class="tools">
+      <label class="sr" for="q">컴포넌트 검색</label>
+      <input class="search" id="q" type="search" placeholder="예: 카드, 로고, 숫자, marquee, gsap" autocomplete="off">
+    </div>
+    <div class="tools">
+      <div class="chips" role="group" aria-label="라이브러리" id="fLib"></div>
+      <div class="chips" role="group" aria-label="조건" id="fCond"></div>
+    </div>
+    <div class="chips" role="group" aria-label="분류" id="fCat" style="margin-bottom:10px"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="list" id="list"></div>
+    <div class="more"><button class="btn" type="button" id="moreBtn">더 보기</button></div>
+  </div>
+</section>
+
 <section id="demo">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n mono">01</span><h2>두 페이지, 같은 기준으로 채점</h2></div>
-    <p class="sub rv">두 페이지 모두 가상의 예시 가게다. 검사 항목은 스킬에 들어 있는 <code>qa_check.py</code>, <code>slop_scan.py</code>와 같은 기준을 브라우저용으로 옮긴 것이다.</p>
-
+    <div class="sh rv"><span class="n mono">04</span><h2>같은 페이지, 점수는 이렇게 갈린다</h2></div>
+    <p class="sub rv">가상의 로스터리 소개 페이지를 스킬 없이, 스킬 적용으로 두 번 만들었다. 점수는 이 화면에서 소스를 읽어 바로 계산한다. 소스를 고치면 점수가 따라 바뀐다. 왼쪽은 흔한 실수를 모아 둔 대조용이다.</p>
     <div class="toolbar rv">
       <div class="seg" role="group" aria-label="미리보기 폭">
         <button type="button" id="vD" aria-pressed="true">데스크톱</button>
         <button type="button" id="vM" aria-pressed="false">모바일 375px</button>
       </div>
-      <span class="note" style="margin:0">모바일로 바꾸면 왼쪽 페이지가 옆으로 삐져나오는 것이 보인다.</span>
     </div>
-
     <div class="duo">
-      <article class="panel rv" aria-labelledby="tb">
-        <div class="panel-h"><span class="tag b mono" id="tb">BEFORE · 스킬 없이</span><span class="score" id="scoreB">–<small> /100</small></span></div>
-        <div class="frame-wrap"><iframe id="fB" title="스킬 없이 만든 페이지 미리보기" sandbox></iframe></div>
+      <article class="panel rv"><div class="ph"><span class="tag2 b mono">BEFORE · 스킬 없이</span><span class="score" id="scoreB">–</span></div>
+        <div class="fw"><iframe id="fB" title="스킬 없이 만든 페이지" sandbox></iframe></div>
         <ul class="checks" id="listB"></ul>
-        <details><summary>소스 보기·수정</summary><textarea id="edB" spellcheck="false" aria-label="Before 소스"></textarea></details>
-      </article>
-      <article class="panel rv" aria-labelledby="ta">
-        <div class="panel-h"><span class="tag a mono" id="ta">AFTER · 스킬 적용</span><span class="score" id="scoreA">–<small> /100</small></span></div>
-        <div class="frame-wrap"><iframe id="fA" title="스킬 적용 페이지 미리보기" sandbox></iframe></div>
+        <details class="src"><summary>소스 보기·수정</summary><textarea id="edB" spellcheck="false" aria-label="Before 소스"></textarea></details></article>
+      <article class="panel rv"><div class="ph"><span class="tag2 a mono">AFTER · 스킬 적용</span><span class="score" id="scoreA">–</span></div>
+        <div class="fw"><iframe id="fA" title="스킬 적용 페이지" sandbox></iframe></div>
         <ul class="checks" id="listA"></ul>
-        <details><summary>소스 보기·수정</summary><textarea id="edA" spellcheck="false" aria-label="After 소스"></textarea></details>
-      </article>
+        <details class="src"><summary>소스 보기·수정</summary><textarea id="edA" spellcheck="false" aria-label="After 소스"></textarea></details></article>
     </div>
-    <p class="note rv">이 점검은 소스 기준 휴리스틱이다. 레이아웃 깨짐, 터치 영역 크기, 끊김, 실제 성능은 보지 못하므로 실기기 확인이 따로 필요하다.</p>
+    <p class="note" style="margin-top:14px">소스 기준 점검이다. 실제 레이아웃, 터치 영역, 끊김, 속도는 실기기에서 따로 본다. 실제 업종 예시는 <a href="compare.html">필라테스 비교 페이지</a>에 있다.</p>
   </div>
 </section>
 
-<section id="flow">
+<section id="rubric">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n mono">02</span><h2>스킬이 지키는 작업 순서</h2></div>
-    <p class="sub rv">레퍼런스를 베끼지 않고 원칙만 뽑고, 효과는 코드와 라이선스를 확인한 뒤에 쓰고, 검수 결과는 확인한 것과 못 한 것을 나눠 보고한다.</p>
-    <div class="steps">
-      <div class="step rv"><div class="k mono">01 / FIND</div><h3>기존 스킬부터 찾기</h3><p><code>npx skills find</code>로 먼저 검색한다. 설치 수, 출처, 저장소 스타를 확인한 것만 추천한다.</p></div>
-      <div class="step rv"><div class="k mono">02 / PICK</div><h3>레퍼런스 고르기</h3><p>첫 화면은 Supahero, 전체 경험은 Codrops, 한글 구성은 GDWEB, 서비스 흐름은 Refero.</p></div>
-      <div class="step rv"><div class="k mono">03 / CHECK</div><h3>효과 점검표</h3><p>필요 프레임워크, 라이선스, 모바일 대체 동작, 움직임 감소 대응, 성능 비용을 코딩 전에 채운다.</p></div>
-      <div class="step rv"><div class="k mono">04 / BUILD</div><h3>모바일 우선 제작</h3><p>시그니처 효과는 페이지당 하나. 한글은 <code>keep-all</code>, 줄 간격 1.6 이상.</p></div>
-      <div class="step rv"><div class="k mono">05 / QA</div><h3>375 · 768 · 1280 검수</h3><p>가로 스크롤, 잘린 글자, 터치 영역, 이미지 용량, 키보드 접근을 확인하고 결과를 둘로 나눠 적는다.</p></div>
-      <div class="step rv"><div class="k mono">06 / UNSLOP</div><h3>카피 정리</h3><p>"혁신적인", "Seamless" 같은 빈 수식어를 근거 있는 문장으로 바꾼다. 근거가 없으면 지운다.</p></div>
+    <div class="sh rv"><span class="n mono">05</span><h2>납품 전 100점 검수표</h2></div>
+    <p class="sub rv">국내 웹디자인 어워드 심사 항목(비주얼, 정보 구성, 기술, 웹 아이덴티티)을 바탕으로 만들었다. 직접 체크해 보면 70점 미만은 보류, 85점 이상은 포트폴리오급으로 본다.</p>
+    <div class="rub">
+      <div id="rubList"></div>
+      <aside class="meter" aria-live="polite"><span class="note mono">현재 점수</span><b id="rScore">0</b><div class="bar"><i id="rBar"></i></div><div class="verdict" id="rVerdict">항목을 체크해 보세요.</div><p class="note">정적 점검 스크립트는 사용성·기술·카피 항목의 근거가 될 뿐, 화면을 직접 보는 일을 대신하지 않는다.</p></aside>
     </div>
   </div>
 </section>
 
-<section id="refs">
+<section id="license">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n mono">03</span><h2>스킬에 담은 레퍼런스 10곳</h2></div>
-    <p class="sub rv">CORE CLASS 가이드에서 가져온 목록이다. 일부 사이트는 설명이 메타 정보뿐이라, 스킬에는 확인되지 않은 부분을 표시해 두었다.</p>
-    <div class="grp mono">DESIGN</div>
-    <div class="refs">
-      <a class="ref rv" href="https://supahero.io/" target="_blank" rel="noopener"><div><b>Supahero</b><span>히어로 섹션 모음. 제목·이미지·버튼·여백 조합</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://tympanus.net/codrops/webzibition/" target="_blank" rel="noopener"><div><b>Codrops Webzibition</b><span>직접 고른 웹사이트 전시. 스크롤·메뉴·전환 경험</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://gdweb.co.kr/" target="_blank" rel="noopener"><div><b>GDWEB</b><span>국내 웹디자인 갤러리. 한글 타이포와 메뉴 구성</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://refero.design/" target="_blank" rel="noopener"><div><b>Refero</b><span>수만 장 UI 스크린샷. 가입·검색·대시보드 흐름</span></div><i>↗</i></a>
-    </div>
-    <div class="grp mono">MOTION &amp; CODE</div>
-    <div class="refs">
-      <a class="ref rv" href="https://tympanus.net/codrops/" target="_blank" rel="noopener"><div><b>Codrops</b><span>이미지 호버, 스크롤 갤러리, 인트로 모션 데모</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://reactbits.dev/" target="_blank" rel="noopener"><div><b>React Bits</b><span>텍스트·배경 애니메이션. 소스 복사 또는 CLI</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://21st.dev/" target="_blank" rel="noopener"><div><b>21st.dev</b><span>React·Tailwind 컴포넌트 레지스트리. 마키 계열</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://magicui.design/" target="_blank" rel="noopener"><div><b>Magic UI</b><span>랜딩용 애니메이션 컴포넌트 150개 이상</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://uiverse.io/" target="_blank" rel="noopener"><div><b>Uiverse</b><span>HTML/CSS 버튼·카드·로더. 개인·상업 무료 표기</span></div><i>↗</i></a>
-      <a class="ref rv" href="https://threeui.com/" target="_blank" rel="noopener"><div><b>ThreeUI</b><span>three.js 기반 3D·셰이더 배경과 히어로</span></div><i>↗</i></a>
-    </div>
+    <div class="sh rv"><span class="n mono">06</span><h2>써도 되는 범위, 한 표로</h2></div>
+    <p class="sub rv">각 라이브러리의 라이선스 원문이나 약관을 읽고 요약했다. 법률 자문은 아니며, 실제 납품 전에는 사용한 항목의 원문을 다시 확인한다.</p>
+    <div class="tablewrap rv"><table class="lic">
+      <thead><tr><th>라이브러리</th><th>라이선스</th><th>고객 사이트·앱에 사용</th><th>컴포넌트 자체 판매·재배포</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>React Bits</td><td>MIT + Commons Clause</td><td class="ok">가능</td><td class="no">불가</td><td>템플릿 팩, 이식판 판매도 불가</td></tr>
+        <tr><td>Magic UI</td><td>MIT</td><td class="ok">가능</td><td class="ok">가능 (저작권 표시 유지)</td><td>Pro 블록은 별도 유료</td></tr>
+        <tr><td>Uiverse</td><td>MIT (사이트 표기)</td><td class="ok">가능</td><td class="ok">가능 (표시 유지)</td><td>작성자별 품질 차이 큼</td></tr>
+        <tr><td>21st.dev</td><td>컴포넌트별 작성자 라이선스</td><td>항목별 확인</td><td>항목별 확인</td><td>데모 화면·영상은 재사용 불가, 작성자 표기</td></tr>
+        <tr><td>ThreeUI</td><td>Community 무료 · Pro 유료</td><td class="ok">가능 (Pro 포함)</td><td class="no">Pro 소스 단독 판매 불가</td><td>Pro 연 199달러 / 평생 299달러 (출시가)</td></tr>
+        <tr><td>Codrops</td><td>명시 없음, AI 이용 제한 표시</td><td class="no">코드 사용 안 함</td><td class="no">불가</td><td>아이디어만 참고해 새로 구현</td></tr>
+      </tbody></table></div>
   </div>
 </section>
 
 <section id="install">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n mono">04</span><h2>설치</h2></div>
-    <p class="sub rv">저장소를 올린 뒤 아래 명령의 아이디만 바꾸면 된다. 설치 후에는 "홈페이지 만들어줘", "애니메이션 추가해줘" 같은 요청에 자동으로 쓰인다.</p>
-    <div class="install rv">
-      <code id="cmd" class="mono">npx skills add YOUR-GITHUB-ID/webdesign-reference-playbook -g -y</code>
-      <button class="btn pri" type="button" id="copy">명령 복사</button>
-    </div>
+    <div class="sh rv"><span class="n mono">07</span><h2>설치</h2></div>
+    <p class="sub rv">설치하면 "홈페이지 만들어줘", "애니메이션 추가해줘", "디자인 검수해줘" 같은 요청에 자동으로 쓰인다.</p>
+    <div class="install rv"><code class="mono" id="cmd">npx skills add aidopro/webdesign-reference-playbook -g -y</code><button class="btn pri" type="button" id="copy">명령 복사</button></div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap faq">
-    <div class="sec-head rv"><span class="n mono">05</span><h2>자주 묻는 것</h2></div>
-    <details class="rv"><summary>점수는 어떻게 계산하나</summary><p>실패 한 건당 15점, 경고 한 건당 5점을 100점에서 뺀다. 검사 항목은 viewport, lang, H1 개수, 이미지 대체 텍스트와 크기, 빈 링크, 움직임 감소 대응, hover 전용 스타일, 고정 폭, 카피 문구다.</p></details>
-    <details class="rv"><summary>점수가 높으면 좋은 디자인인가</summary><p>아니다. 기본 품질과 접근성의 바닥을 확인하는 점수다. 디자인의 좋고 나쁨은 레퍼런스 분석과 실제 화면 확인으로 판단한다.</p></details>
-    <details class="rv"><summary>레퍼런스 사이트의 코드를 그대로 써도 되나</summary><p>효과마다 라이선스와 이용 조건이 다르다. 스킬은 사용 전에 출처에서 조건을 확인하도록 되어 있고, 타인의 이미지·문구·로고는 복제하지 않는다.</p></details>
-    <details class="rv"><summary>왼쪽 페이지는 일부러 나쁘게 만든 것 아닌가</summary><p>맞다. 흔한 실수를 한곳에 모은 대조용 예시다. 그래서 두 소스를 모두 열어 직접 고칠 수 있게 했다.</p></details>
+    <div class="sh rv"><span class="n mono">08</span><h2>자주 묻는 것</h2></div>
+    <details class="rv"><summary>사이트를 통째로 복사해 둔 건가</summary><p>아니다. 갤러리는 직접 보고 패턴만 적었고, 라이브러리는 공개 레지스트리에서 의존성과 props 이름 같은 사실만 기록했다. 설명은 모두 새로 썼고 소스 코드는 저장하지 않았다.</p></details>
+    <details class="rv"><summary>정보가 낡으면</summary><p>노트마다 분석 날짜가 있다. 90일이 지나면 가격·개수·컴포넌트 목록은 다시 확인하도록 스킬에 적혀 있다. 디자인 원칙은 더 오래 유효하다.</p></details>
+    <details class="rv"><summary>React를 안 쓰는 단순 HTML 사이트도 되나</summary><p>된다. Uiverse의 CSS 요소와 스킬에 들어 있는 모션 레시피(움직임 감소, 터치 대체, 스크롤 등장, 무한 띠)는 프레임워크 없이 동작한다.</p></details>
+    <details class="rv"><summary>점수가 높으면 좋은 디자인인가</summary><p>아니다. 정적 점수는 기본 품질의 바닥만 확인한다. 디자인 방향은 히어로 유형과 검수표, 그리고 실제 화면 확인으로 판단한다.</p></details>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">방법과 레퍼런스 목록은 CORE CLASS(instagram.com/coreclass.kr)의 「감각적인 웹사이트를 만드는 레퍼런스 10곳」을 바탕으로 정리했다. 사이트 설명은 2026-12-10에 가져온 페이지 기준이다.</div>
-</footer>
+<footer><div class="wrap">방법과 레퍼런스 목록의 출발점은 CORE CLASS(instagram.com/coreclass.kr)의 「감각적인 웹사이트를 만드는 레퍼런스 10곳」. 분석은 2026-12-12 기준. 각 라이브러리와 갤러리의 권리는 해당 소유자에게 있다. · <a href="https://github.com/aidopro/webdesign-reference-playbook">GitHub</a></div></footer>
 
-<script type="text/plain" id="srcB"><!doctype html>
+<script type="text/plain" id="srcB">
+<!doctype html>
 <html>
 <head>
 <title>예시 로스터리</title>
@@ -281,8 +346,8 @@ h1{font-size:30px}
 </div>
 </body>
 </html></script>
-
-<script type="text/plain" id="srcA"><!doctype html>
+<script type="text/plain" id="srcA">
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -317,108 +382,114 @@ img{max-width:100%;height:auto;border-radius:10px}
 
 <script>
 (function(){
-  var REPO_ID = "aidopro";
-
-  var EN = [/in today'?s (fast[- ]paced|digital)/i,/let'?s dive in/i,/\bseamless(ly)?\b/i,/cutting[- ]edge/i,/game[- ]chang/i,/\brobust\b/i,/\bunlock\b/i,/\belevate\b/i,/\bleverage\b/i];
-  var KO = ["혁신적인","차별화된","최상의","최고의 서비스","압도적인","프리미엄 서비스","원스톱","새로운 기준","를 넘어","고객 감동","지금 바로","놓치지 마세요","새로운 가능성","최적의 솔루션"];
-
-  function analyze(src){
-    var doc = new DOMParser().parseFromString(src,"text/html");
-    var css = Array.prototype.map.call(doc.querySelectorAll("style"),function(s){return s.textContent}).join("\n");
-    var low = src.toLowerCase(), out = [];
-    function add(l,n,d){out.push({l:l,n:n,d:d})}
-
-    var vp = !!doc.querySelector('meta[name="viewport"]');
-    add(vp?"PASS":"FAIL","viewport 설정",vp?"있음":"meta viewport 없음, 모바일에서 축소되어 보임");
-    var lang = !!doc.documentElement.getAttribute("lang");
-    add(lang?"PASS":"WARN","문서 언어",lang?"lang 지정됨":"html lang 없음");
-    var h1 = doc.querySelectorAll("h1").length;
-    add(h1===1?"PASS":"WARN","H1 개수",h1+"개");
-    var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
-    var noAlt = imgs.filter(function(i){return !i.hasAttribute("alt")}).length;
-    add(noAlt?"FAIL":"PASS","이미지 대체 텍스트",noAlt?imgs.length+"개 중 "+noAlt+"개 alt 없음":"모두 있음");
-    var noSize = imgs.filter(function(i){return !(i.getAttribute("width")&&i.getAttribute("height"))}).length;
-    add(noSize?"WARN":"PASS","이미지 크기 속성",noSize?noSize+"개에 width/height 없음, 레이아웃 흔들림 위험":"모두 있음");
-    var els = Array.prototype.slice.call(doc.querySelectorAll("a,button"));
-    var empty = els.filter(function(e){
-      var t=(e.textContent||"").trim();
-      return !(t||e.getAttribute("aria-label")||e.getAttribute("title")||e.querySelector("img[alt]"));
-    }).length;
-    add(empty?"FAIL":"PASS","빈 링크·버튼",empty?empty+"개가 이름 없음":"없음");
-    var motion = /@keyframes|animation\s*:|transition\s*:/.test(css);
-    if(motion){
-      var rm = low.indexOf("prefers-reduced-motion")>-1;
-      add(rm?"PASS":"FAIL","움직임 감소 대응",rm?"처리됨":"애니메이션이 있는데 prefers-reduced-motion 규칙 없음");
-    }
-    if(css.indexOf(":hover")>-1){
-      var g = /hover:\s*hover/.test(css);
-      add(g?"PASS":"WARN","hover 전용 효과",g?"hover 지원 기기에서만 동작":"터치 기기 대체 동작 확인 필요");
-    }
-    var wide=(css.match(/(?:^|[^-\w])(?:min-)?width\s*:\s*(\d{3,4})px/g)||[]).filter(function(m){return parseInt(m.match(/(\d{3,4})px/)[1],10)>375});
-    add(wide.length?"WARN":"PASS","고정 폭",wide.length?"375px보다 넓은 고정 폭 "+wide.length+"개":"없음");
-
-    var text = [];
-    var walker = doc.body ? doc.body.querySelectorAll("*") : [];
-    Array.prototype.forEach.call(walker,function(e){
-      if(e.children.length===0 && e.textContent.trim()) text.push(e.textContent.trim());
-    });
-    imgs.forEach(function(i){if(i.alt) text.push(i.alt)});
-    var flagged = text.filter(function(t){
-      return EN.some(function(r){return r.test(t)}) || KO.some(function(w){return t.indexOf(w)>-1});
-    });
-    add(flagged.length?"WARN":"PASS","카피 슬롭",flagged.length?flagged.length+"줄에 빈 수식어: "+flagged[0].slice(0,26)+"…":"걸린 문구 없음");
-    return out;
-  }
-  function score(r){
-    var s=100;
-    r.forEach(function(x){ if(x.l==="FAIL") s-=15; else if(x.l==="WARN") s-=5; });
-    return Math.max(0,s);
-  }
-
+  var DATA=[["React Bits","Text","split-text","gsap @gsap/react","DOM RM","글자·단어 단위로 쪼개 순차 등장","text splitType delay duration ease from to threshold"],["React Bits","Text","blur-text","motion","DOM","흐린 상태에서 또렷해지며 등장","text animateBy direction delay threshold"],["React Bits","Text","shiny-text","-","C2 RM","글자 위로 빛줄기가 지나감","text color shineColor speed angle"],["React Bits","Text","gradient-text","-","DOM RM","글자 안 그라디언트가 흐름","colors animationSpeed variant angle"],["React Bits","Text","count-up","motion","DOM RM","숫자가 목표값까지 올라감","to from duration separator startWhen"],["React Bits","Text","rotating-text","motion","DOM RM","여러 문구를 3D로 돌려가며 교체","(texts via props)"],["React Bits","Text","text-type","gsap","DOM RM","타자기처럼 입력·삭제 반복","text typingSpeed deletingSpeed loop showCursor"],["React Bits","Text","decrypted-text","motion","C2 RM","무작위 글자가 돌다가 실제 문구로","text speed maxIterations sequential"],["React Bits","Text","scroll-reveal","gsap","DOM RM","스크롤에 맞춰 흐림이 풀리며 드러남","enableBlur baseOpacity blurStrength splitBy"],["React Bits","Text","scroll-float","gsap","DOM RM","스크롤에 따라 글자가 떠오르며 이동","effect splitBy direction"],["React Bits","Text","scroll-velocity","motion","DOM RM","스크롤 속도에 따라 빨라지는 텍스트 띠","baseVelocity damping numCopies"],["React Bits","Text","true-focus","motion","DOM RM","문장의 단어에 차례로 초점","sentence blurAmount borderColor"],["React Bits","Text","circular-text","motion","DOM RM","원형으로 배치된 회전 텍스트","text spinDuration onHover size"],["React Bits","Text","text-pressure","-","DOM RM","포인터 근처 글자가 굵기·폭 변형","fontFamily fontUrl width weight italic"],["React Bits","Text","variable-proximity","-","DOM RM","포인터 거리 따라 가변 폰트 변화","(font settings)"],["React Bits","Text","glitch-text","-","DOM RM","RGB 분리 글리치","speed enableShadows enableOnHover mode"],["React Bits","Text","fuzzy-text","-","C2 RM","떨리는 노이즈 글자","fontSize baseIntensity hoverIntensity"],["React Bits","Text","shuffle","gsap @gsap/react","C2 RM","글자가 섞이다 제자리","text"],["React Bits","Text","falling-text","matter-js","DOM RM","글자가 무너져 쌓이고 드래그 가능","trigger gravity bounciness highlightWords"],["React Bits","Text","curved-loop","-","DOM RM","곡선 경로를 도는 텍스트 띠, 드래그","marqueeText speed curveAmount interactive"],["React Bits","Text","text-loop","gsap","DOM RM","SVG 곡선 위 무한 텍스트","text shape speed direction"],["React Bits","Text","text-cursor","-","DOM RM","커서를 따라 글자·이모지 찍힘","text mode spacing maxPoints"],["React Bits","Text","ascii-text","-","GL C2 RM","아스키로 렌더된 물결 텍스트","text asciiFontSize charset textColor"],["React Bits","Text","scrambled-text","gsap","DOM RM","커서 주변 글자가 뒤섞임","radius duration scrambleChars"],["React Bits","Text","masked-heading","gsap","DOM RM","제목 안으로 이미지·그라디언트가 비침","text mediaType src parallax"],["React Bits","Text","particle-text","-","C2 RM","입자가 모여 글자를 만듦","text particleSize density intro"],["React Bits","Text","split-flap-text","-","DOM RM","공항 출발판처럼 넘어가는 글자","words flipDuration stagger"],["React Bits","Text","stroke-text","gsap","DOM RM","외곽선이 그려진 뒤 채워짐","strokeColor fillColor drawDuration"],["React Bits","Text","fold-text","gsap","DOM RM","접힌 종이가 펴지듯 줄 등장","splitBy foldStyle foldAngle"],["React Bits","Text","echo-text","-","DOM RM","잔상이 뒤따르다 하나로 합쳐짐","echoes lag offset fade"],["React Bits","Text","depth-text","-","DOM RM","층층이 돌출된 입체 글자, 시차","layers depth tilt pointerTracking"],["React Bits","Text","warp-text","ogl","GL C2 RM","포인터 주변에서 굴절·왜곡","container width height"],["React Bits","Text","tech-text","-","C2 RM","커서 아래 글자가 점선 경로로","fontFamily accentColor reach"],["React Bits","Animation","animated-content","gsap","DOM RM","스크롤 진입 시 슬라이드·흐림·틸트로 등장하는 래퍼","distance direction duration blur stagger"],["React Bits","Animation","fade-content","gsap","DOM RM","스크롤 진입 페이드 래퍼(흐림·그레인 등 변형)","effect blur duration threshold once"],["React Bits","Animation","logo-loop","-","DOM RM","로고 무한 띠, 호버 시 멈춤","(logos, speed)"],["React Bits","Animation","click-spark","-","C2 RM","클릭마다 불꽃 퍼짐","(sparkColor, size)"],["React Bits","Animation","magnet","-","DOM RM","요소가 커서 쪽으로 끌렸다 돌아옴","padding magnetStrength maxOffset spring"],["React Bits","Animation","glare-hover","-","DOM RM","커서 방향으로 광택이 쓸고 지나감","glareColor glareAngle glareSize"],["React Bits","Animation","star-border","-","C2 RM","버튼 테두리를 따라 별빛이 돎","color duration thickness"],["React Bits","Animation","electric-border","-","GL C2 RM","요소 주변 전류 테두리","color glowColor speed chaos"],["React Bits","Animation","gradual-blur","-","DOM","가장자리 점진적 흐림(헤더·캡션)","position strength layers curve"],["React Bits","Animation","image-trail","gsap","DOM RM","커서 뒤로 이미지가 이어짐","items size threshold lifetime"],["React Bits","Animation","pixel-transition","-","C2 RM","픽셀로 덮었다 내용 교체","firstContent secondContent gridSize"],["React Bits","Animation","pixel-swap","-","DOM RM","진입 지점부터 픽셀 단위로 새 내용","firstContent secondContent pattern"],["React Bits","Animation","target-cursor","react-dom","DOM RM","버튼을 조준선 모서리가 감싸는 커서","targetSelector spinDuration hideDefaultCursor"],["React Bits","Animation","crosshair","-","C2 RM","좌표 표시 십자선 커서","color thickness showCoordinates"],["React Bits","Animation","glow-cursor","-","GL C2 RM","커서에서 빛이 흘러나옴","color intensity trailWidth"],["React Bits","Animation","ghost-cursor","-","GL RM","연기 같은 빛이 커서를 따라감","color size trailLength"],["React Bits","Animation","blob-cursor","three","GL RM","액체금속 방울 커서 (Heavy)","material color size morph"],["React Bits","Animation","splash-cursor","-","GL RM","유체 시뮬레이션 잉크 커서 (Heavy)","colors intensity size force"],["React Bits","Animation","swarm-cursor","-","GL C2 RM","입자 떼가 커서를 따라 흐름","count size shape speed"],["React Bits","Animation","ribbons","-","GL C2","커서 뒤로 탄성 리본","colors thickness length"],["React Bits","Animation","pixel-trail","-","GL C2","커서 뒤 픽셀 트레일","gridSize trailSize maxAge"],["React Bits","Animation","noise","-","C2 RM","필름 그레인·먼지 오버레이","opacity size fps blendMode"],["React Bits","Animation","cubes","-","GL C2 RM","커서를 바라보는 3D 큐브 격자","gridSize faceColor maxAngle"],["React Bits","Animation","cursor-grid","-","GL RM","커서 지나간 칸이 빛났다 사라짐","cellSize color radius"],["React Bits","Animation","meta-balls","-","GL RM","합쳐지고 갈라지는 메타볼","color speed ballCount"],["React Bits","Animation","metallic-paint","-","GL C2 RM","로고·글자 위 크롬 액체 흐름","imageSrc text color speed"],["React Bits","Animation","neon-logo","-","GL C2 RM","로고를 네온 열지도로","src text colors heat"],["React Bits","Animation","electric-logo","ogl","GL C2 RM","로고 외곽 번개","src color glowColor"],["React Bits","Animation","crystalized-ball","ogl","GL C2 RM","전기 테두리 유리구슬","preset color size"],["React Bits","Animation","dither-veil","ogl","GL C2 RM","디더링 사진을 커서가 원색으로","src pattern pixelSize revealRadius"],["React Bits","Animation","halftone-reveal","-","GL C2 RM","하프톤이 커서 아래서 사진으로","src mode cellSize"],["React Bits","Animation","ripple-distortion","ogl","GL RM","포인터 물결 왜곡","src brushSize strength"],["React Bits","Animation","shape-blur","-","GL C2 RM","커서 아래 렌즈 초점 흐림","shape src blur lensSize"],["React Bits","Animation","elastic-mesh","-","GL C2 RM","글자·로고를 눌리는 젤리로","text src material stiffness"],["React Bits","Animation","laser-flow","-","GL C2 RM","콘텐츠 위로 쏟아지는 빛줄기","color intensity beamWidth"],["React Bits","Animation","strands","-","GL RM","유리구 안에서 꼬이는 빛 가닥","colors count speed"],["React Bits","Animation","sticker-peel","-","GL C2 RM","떼어지는 스티커","imageSrc peelDirection finish"],["React Bits","Animation","scroll-expand","-","DOM RM","스크롤 시 미디어 프레임이 전체 폭으로","src mediaType startWidth endRadius"],["React Bits","Animation","orbit-images","-","DOM RM","SVG 경로를 도는 이미지들","shape radiusX radiusY itemSize"],["React Bits","Component","spotlight-card","-","DOM RM","포인터 따라 빛 비추는 카드","spotlightColor intensity spotlightSize"],["React Bits","Component","tilted-card","-","DOM RM","커서 쪽으로 기우는 3D 카드","depth"],["React Bits","Component","magic-bento","hi","C2 RM","벤토 그리드 기능 카드, 테두리 빛","items columns glowColor enableSpotlight"],["React Bits","Component","chroma-grid","-","DOM RM","흑백 카드에 스포트라이트로 색 복원","items columns grayscale"],["React Bits","Component","border-glow","-","DOM","커서 방향 따라 테두리 빛","duration ease"],["React Bits","Component","pixel-card","-","C2 RM","호버 시 픽셀이 채워지는 카드","variant colors pixelSize"],["React Bits","Component","decay-card","-","GL RM","포인터에 찢기고 녹는 이미지 카드","image intensity"],["React Bits","Component","holo-card","-","GL C2 RM","홀로그램 포일 트레이딩 카드","image preset glare"],["React Bits","Component","profile-card","hi","DOM RM","기울어지는 프로필 카드","avatarUrl name title handle"],["React Bits","Component","reflective-card","hi","GL RM","카메라·영상 반사 금속 ID 카드","video cam roughness"],["React Bits","Component","bounce-cards","-","DOM RM","부채꼴 사진 카드","images spread rotation"],["React Bits","Component","card-swap","hi","DOM RM","앞 카드가 뒤로 넘어가는 3D 스택","cardDistance depth"],["React Bits","Component","stack","motion","DOM RM","드래그로 넘기는 카드 더미","cards spread depth"],["React Bits","Component","scroll-stack","-","DOM RM","스크롤 시 카드가 고정되며 쌓임","children itemClassName"],["React Bits","Component","carousel","hi","DOM RM","스와이프 카드, 전환 5종","(items, transition)"],["React Bits","Component","circular-carousel","-","DOM RM","3D 링 이미지 회전","value"],["React Bits","Component","depth-carousel","gsap","DOM RM","깊이 레일 위 카드","items cardWidth depth"],["React Bits","Component","flex-carousel","ogl","GL C2 RM","가장자리 유리 굴절 무한 이미지 줄","value"],["React Bits","Component","infinite-spiral","-","DOM RM","나선형 3D 이미지","items speed radius"],["React Bits","Component","morph-slider","ogl gsap","GL RM","이미지 사이 녹아드는 전환","items transition duration"],["React Bits","Component","circular-gallery","-","GL C2 RM","휘어진 갤러리, 드래그·스크롤","items bend scrollSpeed"],["React Bits","Component","dome-gallery","@use-gesture/react","DOM","반구형 3D 갤러리","images minRadius maxRadius"],["React Bits","Component","flying-posters","-","GL C2 RM","스크롤 시 비틀리는 포스터 열","items distortion"],["React Bits","Component","drift-wall","-","DOM RM","원근 벽 타일이 흘러감","items columns tilt"],["React Bits","Component","masonry","react-dom hi","DOM RM","메이슨리 갤러리 + 라이트박스","items columns gap stagger"],["React Bits","Component","accordion-gallery","gsap","DOM RM","호버·포커스로 펼쳐지는 패널","items expandRatio orientation"],["React Bits","Component","infinite-menu","-","GL C2 RM","드래그하는 이미지 구체 메뉴","items tileSize"],["React Bits","Component","dock","react-dom","DOM RM","macOS식 확대 독","(items)"],["React Bits","Component","pill-nav","-","DOM RM","알약형 내비, 라벨 롤오버","logo items activeHref theme"],["React Bits","Component","card-nav","hi","DOM RM","열리면 카드 줄이 되는 내비","logo items cta"],["React Bits","Component","gooey-nav","-","GL RM","활성 알약이 끈적하게 이동","items activeIndex"],["React Bits","Component","bubble-menu","gsap","DOM","원형 확장 메뉴","logo items menuBg"],["React Bits","Component","staggered-menu","gsap","DOM","순차 등장 풀스크린 메뉴","position colors items"],["React Bits","Component","flowing-menu","hi","DOM RM","행 사이를 미끄러지는 띠 메뉴","items speed"],["React Bits","Component","line-sidebar","-","DOM","커서 근접 시 항목 이동 사이드바","items accentColor"],["React Bits","Component","animated-list","hi","DOM RM","행이 튀어나오는 목록, 방향키","items enableArrowNavigation"],["React Bits","Component","stepper","hi","DOM RM","다단계 진행 표시","children"],["React Bits","Component","counter","-","DOM RM","주행계식 숫자 롤링","value locale prefix suffix"],["React Bits","Component","elastic-slider","hi","C2 RM","고무처럼 늘어나는 슬라이더","value maxValue isStepped"],["React Bits","Component","option-wheel","-","DOM","곡선 옵션 피커","items onChange"],["React Bits","Component","curved-input","-","DOM","호 모양 입력창","value placeholder buttonText"],["React Bits","Component","folder","-","GL C2 RM","열리는 폴더","title description"],["React Bits","Component","glass-surface","-","GL C2","뒤를 굴절시키는 유리 패널","width height blur displace"],["React Bits","Component","glass-icons","-","GL C2 RM","유리 아이콘 그리드","items size refraction"],["React Bits","Component","fluid-glass","-","GL C2 RM","제목·이미지를 굴절하는 3D 유리 (Heavy)","text src shape"],["React Bits","Component","specular-button","-","GL C2 RM","가장자리 반사 유리 버튼","tint blur intensity"],["React Bits","Component","lanyard","three","GL C2 RM","끈에 매달린 3D 배지 (Heavy)","frontImage backImage strapLength"],["React Bits","Component","model-viewer","@react-three/fiber drei three","GL RM","3D 모델 뷰어","url"],["React Bits","Micro","hold-button","-","DOM RM","누르고 있으면 채워지는 확인 버튼",""],["React Bits","Micro","slide-commit","motion hi","DOM RM","밀어서 확인, 진행 후 완료",""],["React Bits","Micro","fuse-button","hi","DOM RM","완료 후 실행 취소 타이머",""],["React Bits","Micro","sling-button","motion hi","DOM RM","새총처럼 당겨 보내기",""],["React Bits","Micro","pulse-heart","hi icons","DOM RM","좋아요 버튼 + 카운트",""],["React Bits","Micro","bell-toggle","motion hi","DOM RM","알림 토글",""],["React Bits","Micro","squish-switch","motion","DOM RM","눌리는 스위치",""],["React Bits","Micro","spring-check","motion hi icons","DOM RM","체크 + 취소선",""],["React Bits","Micro","jelly-radio","motion","DOM RM","선택 시 부풀어 오르는 라디오 칩",""],["React Bits","Micro","rubber-segment","motion","DOM RM","고무 썸 세그먼트 컨트롤",""],["React Bits","Micro","glide-select","hi","DOM RM","하이라이트가 미끄러지는 셀렉트",""],["React Bits","Micro","scrub-field","motion","DOM RM","드래그로 숫자 조절",""],["React Bits","Micro","comet-dial","motion","DOM RM","각도로 돌리는 다이얼",""],["React Bits","Micro","wake-slider","motion","DOM RM","막대형 범위 슬라이더",""],["React Bits","Micro","slosh-gauge","-","DOM RM","액체가 출렁이는 게이지",""],["React Bits","Micro","code-slots","motion hi","DOM RM","인증번호 입력, 붙여넣기·SMS 자동완성",""],["React Bits","Micro","peek-rating","hi","DOM RM","별점",""],["React Bits","Micro","swipe-row","motion hi","DOM RM","스와이프로 액션·삭제",""],["React Bits","Micro","swipe-toast","motion hi","DOM RM","스와이프로 닫는 토스트",""],["React Bits","Micro","warm-tooltip","react-dom motion","DOM RM","그룹 툴팁, 첫 지연 후 즉시",""],["React Bits","Micro","flip-card","motion","DOM RM","3D 뒤집기 카드",""],["React Bits","Micro","tear-ticket","motion","DOM RM","절취선 티켓",""],["React Bits","Micro","shredder","react-dom","DOM RM","드래그한 항목을 파쇄",""],["React Bits","Micro","paper-crumple","three","DOM RM","이미지 구기기 (Heavy)",""],["React Bits","Micro","folder-float","matter-js","DOM RM","폴더에서 메모가 떠오름",""],["React Bits","Micro","branched-menu","hi","DOM RM","가지형 접이 메뉴",""],["React Bits","Micro","dodge-field","motion","DOM RM","포인터를 피하는 요소",""],["React Bits","Micro","voice-pill","hi","DOM RM","녹음 중 이퀄라이저 캡슐",""],["React Bits","Micro","prompt-bar","motion hi","DOM RM","채팅 입력창(@소스, /명령, 모델 선택)",""],["React Bits","Micro","thought-line","motion hi","DOM RM","추론 단계 헤더",""],["React Bits","Micro","status-mark","motion","DOM RM","작업 상태 아이콘(대기→진행→완료)",""],["React Bits","Micro","call-chip","hi","DOM RM","도구 호출 칩 + 타이머",""],["React Bits","Micro","lattice-loader","-","DOM RM","셀 웨이브 로더",""],["React Bits","Micro","refine-frame","hi","DOM RM","이미지 생성 단계 프레임",""],["React Bits","Background","aurora","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","soft-aurora","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","dark-veil","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","silk","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","plasma","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","iridescence","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","grainient","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","gradient-waves","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","light-pillar","-","GL RM","오로라·부드러운 빛 · 차분·고급, SaaS·브랜드 히어로",""],["React Bits","Background","light-rays","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","side-rays","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","beams","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","prismatic-burst","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","prism","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","gradient-blinds","-","GL RM","광선 · 극적·테크",""],["React Bits","Background","threads","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","waves","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","floating-lines","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","line-waves","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","flux-lines","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","ghost-fibers","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","web-threads","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","magnet-lines","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","line-spiral","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","sliced-waves","-","GL RM","선·실 · 미니멀·에디토리얼",""],["React Bits","Background","dot-grid","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","dot-field","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","ripple-grid","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","shape-grid","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","grid-scan","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","grid-motion","-","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","pattern-waves","ogl","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","micro-slats","ogl","GL RM","점·격자 · 테크·데이터",""],["React Bits","Background","galaxy","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","hyperspeed","three","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","particles","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","antigravity","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","pixel-snow","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","light-tunnel","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","lightfall","-","GL RM","우주·속도 · 게임·이벤트",""],["React Bits","Background","faulty-terminal","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","crt-warp","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","letter-glitch","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","dither","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","pixel-blast","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","neon-glyphs","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","gradient-ascii","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","scanner","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","radar","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","balatro","-","GL RM","레트로·CRT · 개발자·게임·실험",""],["React Bits","Background","liquid-chrome","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","liquid-ether","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","molten-metal","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","ferrofluid","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","color-bends","three","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","orb","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","plasma-wave","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","holo-mosaic","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","acid-squares","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","heatwave","-","GL RM","액체·금속 · 강렬·제품",""],["React Bits","Background","ballpit","-","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","lightning","-","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","magic-rings","-","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","topography","-","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","grid-distortion","-","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","aero-shards","vgpu","GL RM","물리·장난 · 놀이·포트폴리오",""],["React Bits","Background","shape-waves","vgpu","GL RM","물리·장난 · 놀이·포트폴리오",""],["Magic UI","Text","animated-gradient-text","-","DOM","그라디언트가 흐르는 글자",""],["Magic UI","Text","animated-shiny-text","-","DOM","글자 위 광택이 지나감",""],["Magic UI","Text","aurora-text","-","DOM","오로라 색 글자",""],["Magic UI","Text","comic-text","motion","DOM","만화풍 튀어나오는 글자",""],["Magic UI","Text","dia-text-reveal","motion","RM","색 띠가 쓸고 지나가며 드러남",""],["Magic UI","Text","hyper-text","motion","DOM","글자가 섞이다 확정",""],["Magic UI","Text","kinetic-text","-","DOM","호버 시 글자 굵기 변화",""],["Magic UI","Text","line-shadow-text","motion","DOM","움직이는 사선 그림자",""],["Magic UI","Text","morphing-text","-","DOM","단어가 형태를 바꾸며 교체",""],["Magic UI","Text","number-ticker","motion","DOM","숫자 카운트 업·다운",""],["Magic UI","Text","sparkles-text","motion","RM","반짝이 글자",""],["Magic UI","Text","spinning-text","motion","DOM","원형 회전 텍스트",""],["Magic UI","Text","text-3d-flip","motion","DOM","호버 시 글자 3D 뒤집기",""],["Magic UI","Text","text-animate","motion","DOM","여러 등장 방식 텍스트",""],["Magic UI","Text","text-reveal","motion","DOM","스크롤 따라 글자가 밝아짐",""],["Magic UI","Text","typing-animation","motion","DOM","타이핑",""],["Magic UI","Text","word-rotate","motion","DOM","세로로 단어 교체",""],["Magic UI","Text","video-text","-","DOM","글자 안에 영상",""],["Magic UI","Text","highlighter","motion rough-notation","DOM","손으로 그은 형광펜",""],["Magic UI","Button","shimmer-button","-","RM","테두리 빛이 도는 버튼",""],["Magic UI","Button","shiny-button","motion","DOM","광택 버튼",""],["Magic UI","Button","rainbow-button","-","DOM","무지개 테두리 버튼",""],["Magic UI","Button","pulsating-button","-","DOM","맥박 치는 버튼",""],["Magic UI","Button","ripple-button","-","DOM","클릭 물결",""],["Magic UI","Button","interactive-hover-button","-","DOM","호버 시 화살표 전환",""],["Magic UI","Button","animated-theme-toggler","lucide-react","DOM","View Transitions 다크모드 전환",""],["Magic UI","Component","bento-grid","@radix-ui/react-icons, button","DOM","기능 소개 벤토 그리드",""],["Magic UI","Component","magic-card","motion","DOM","커서 스포트라이트 카드",""],["Magic UI","Component","neon-gradient-card","-","DOM","네온 테두리 카드",""],["Magic UI","Component","tweet-card","react-tweet","DOM","트윗 카드",""],["Magic UI","Component","animated-list","motion","DOM","알림처럼 순차 등장 목록",""],["Magic UI","Component","avatar-circles","-","DOM","겹친 아바타",""],["Magic UI","Component","file-tree","-","DOM","폴더 구조 표시",""],["Magic UI","Component","code-comparison","shiki @shikijs/transformers","DOM","코드 비교",""],["Magic UI","Component","terminal","-","DOM","터미널 연출",""],["Magic UI","Animation","marquee","-","RM","무한 스크롤 띠(로고·후기)",""],["Magic UI","Animation","blur-fade","motion","DOM","흐림 페이드 등장",""],["Magic UI","Animation","animated-beam","motion","DOM","요소 사이를 잇는 빛줄기",""],["Magic UI","Animation","orbiting-circles","-","RM","궤도를 도는 아이콘",""],["Magic UI","Animation","border-beam","motion","DOM","테두리를 도는 빛",""],["Magic UI","Animation","shine-border","-","DOM","빛나는 테두리",""],["Magic UI","Animation","dock","motion","DOM","macOS 독",""],["Magic UI","Animation","lens","motion","DOM","확대 렌즈",""],["Magic UI","Animation","pointer","motion","DOM","커스텀 포인터",""],["Magic UI","Animation","smooth-cursor","motion","DOM","스프링 커서",""],["Magic UI","Animation","cool-mode","-","DOM","클릭 시 입자",""],["Magic UI","Animation","confetti","canvas-confetti","C","축하 폭죽",""],["Magic UI","Animation","scroll-progress","motion","DOM","상단 진행 바",""],["Magic UI","Animation","scroll-based-velocity","motion","RM","스크롤 속도 텍스트 띠",""],["Magic UI","Animation","hero-video-dialog","motion","DOM","히어로 영상 모달",""],["Magic UI","Animation","animated-circular-progress-bar","-","DOM","원형 게이지",""],["Magic UI","Animation","backlight","-","DOM","이미지·영상 뒤 발광",""],["Magic UI","Animation","glare-hover","-","DOM","호버 광택",""],["Magic UI","Background","dot-pattern","-","DOM","점 패턴(SVG)",""],["Magic UI","Background","grid-pattern","-","DOM","격자 패턴(SVG)",""],["Magic UI","Background","animated-grid-pattern","motion","DOM","칸이 깜빡이는 격자",""],["Magic UI","Background","interactive-grid-pattern","-","DOM","호버 반응 격자",""],["Magic UI","Background","hexagon-pattern","-","DOM","육각 패턴",""],["Magic UI","Background","striped-pattern","-","DOM","사선 패턴",""],["Magic UI","Background","flickering-grid","-","C","깜빡이는 점 격자",""],["Magic UI","Background","retro-grid","-","C GL RM","레트로 원근 격자",""],["Magic UI","Background","ripple","-","RM","동심원 파동",""],["Magic UI","Background","meteors","-","RM","유성",""],["Magic UI","Background","particles","-","C","입자",""],["Magic UI","Background","floating-3d-particles","-","C RM","원근 입자장",""],["Magic UI","Background","light-rays","motion","DOM","위에서 내려오는 빛줄기",""],["Magic UI","Background","warp-background","motion","DOM","시공간 왜곡 카드 배경",""],["Magic UI","Background","noise-texture","-","DOM","SVG 노이즈",""],["Magic UI","Background","dither","-","C GL RM","디더링 점",""],["Magic UI","Background","glyph-matrix","-","C","글리프 매트릭스",""],["Magic UI","Background","progressive-blur","-","DOM","스크롤 가장자리 흐림",""],["Magic UI","Component","globe","cobe motion","C GL","회전 지구본 (Heavy)",""],["Magic UI","Component","icon-cloud","lucide-react","C RM","3D 아이콘 구름",""],["Magic UI","Component","dotted-map","svg-dotted-map","DOM","점 지도",""],["Magic UI","Component","pixel-image","-","DOM","픽셀화 이미지",""],["Magic UI","Component","iphone","-","DOM","기기·브라우저 목업",""],["Magic UI","Component","android","-","DOM","기기·브라우저 목업",""],["Magic UI","Component","safari","-","DOM","기기·브라우저 목업",""]];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-  function bind(key){
-    var ta=document.getElementById("ed"+key), fr=document.getElementById("f"+key),
-        ul=document.getElementById("list"+key), sc=document.getElementById("score"+key),
-        hs=document.getElementById("s"+key), t;
-    ta.value=document.getElementById("src"+key).textContent.replace(/^\n/,"");
-    function run(){
-      var src=ta.value, r=analyze(src), s=score(r);
-      fr.srcdoc=src;
-      sc.innerHTML=s+"<small> /100</small>";
-      hs.textContent=s;
-      ul.innerHTML=r.map(function(x){
-        return '<li><span class="lv '+x.l+' mono">'+x.l+'</span><div class="ck"><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></div></li>';
-      }).join("");
-    }
-    ta.addEventListener("input",function(){clearTimeout(t);t=setTimeout(run,250)});
-    run();
+  /* hero archetypes: structural sketches only */
+  var A=[
+    ["A","어두운 제품형","검은 배경, 가운데 두 줄 제목, 밝은 버튼 하나, 아래 제품 화면","SaaS · AI · 핀테크",
+     '<div class="mock" style="background:#0d0f14"><i style="left:30%;right:30%;top:22px;height:12px;background:#e9eef7"></i><i style="left:36%;right:36%;top:40px;height:12px;background:#e9eef7"></i><i style="left:42%;right:42%;top:62px;height:8px;background:#d7ff3f;border-radius:99px"></i><i style="left:14%;right:14%;top:84px;bottom:-10px;background:#1c2230;border:1px solid #2c3447"></i><i style="left:20%;right:60%;top:96px;height:6px;background:#3a455c"></i></div>'],
+    ["B","초대형 글자형","제목 자체가 그림. 3~4개 단어를 화면 폭 가득 쌓음","스튜디오 · 포트폴리오 · 출시",
+     '<div class="mock" style="background:#f3f1e8"><i style="left:10px;top:14px;width:78%;height:30px;background:#111"></i><i style="left:10px;top:50px;width:62%;height:30px;background:#111"></i><i style="left:10px;top:86px;width:70%;height:30px;background:#111"></i><i style="right:12px;bottom:12px;width:54px;height:54px;border-radius:50%;background:#ff6b57"></i></div>'],
+    ["C","전면 사진형","화면 끝까지 사진·영상, 왼쪽 아래 짧은 흰 제목, 얇은 상단 메뉴","숙박 · 여행 · 부동산 · 패션",
+     '<div class="mock" style="background:linear-gradient(160deg,#5b7a8c,#2c3a2e 70%)"><i style="left:12px;right:12px;top:10px;height:4px;background:#ffffff66"></i><i style="left:14px;bottom:36px;width:55%;height:14px;background:#fff"></i><i style="left:14px;bottom:18px;width:35%;height:8px;background:#ffffffaa"></i></div>'],
+    ["D","밝은 미니멀형","흰 바탕, 왼쪽 제목, 오른쪽 작은 카드·일러스트, 넓은 여백","B2B · 의료 · 컨설팅",
+     '<div class="mock" style="background:#fff"><i style="left:14px;top:40px;width:44%;height:14px;background:#14213d"></i><i style="left:14px;top:60px;width:36%;height:14px;background:#14213d"></i><i style="left:14px;top:86px;width:22%;height:10px;background:#2f6fed;border-radius:99px"></i><i style="right:16px;top:30px;width:30%;height:86px;background:#eef3ff;border-radius:10px"></i></div>'],
+    ["E","제품 오브제형","단색 바탕 가운데 3D 제품 하나, 제목은 작게","하드웨어 · 패키지 · 소비재",
+     '<div class="mock" style="background:#1f1f1f"><i style="left:16px;top:16px;width:30%;height:10px;background:#ddd"></i><i style="left:40%;top:36px;width:20%;height:96px;border-radius:20px;background:linear-gradient(90deg,#7fd38a,#3f8f4b)"></i><i style="left:46%;top:70px;width:8%;height:8%;border-radius:50%;background:#0f2a14"></i></div>'],
+    ["F","콜라주·스티커형","짧은 제목 주변에 작은 이미지와 스티커를 흩뿌림","식품 · 행사 · 크리에이티브",
+     '<div class="mock" style="background:#fff4d6"><i style="left:30%;right:30%;top:58px;height:20px;background:#c4141b"></i><i style="left:10%;top:14px;width:40px;height:40px;background:#ffb703;transform:rotate(-10deg)"></i><i style="right:12%;top:20px;width:46px;height:34px;background:#219ebc;transform:rotate(8deg)"></i><i style="left:16%;bottom:12px;width:50px;height:36px;background:#8ecae6;transform:rotate(6deg)"></i><i style="right:18%;bottom:14px;width:36px;height:36px;border-radius:50%;background:#fb8500"></i></div>'],
+    ["G","파스텔 소프트형","라벤더·민트·피치 배경, 둥근 글자, 인물 사진이나 캐릭터","헬스 · 육아 · 웰니스 앱",
+     '<div class="mock" style="background:#ece6ff"><i style="left:16px;top:34px;width:46%;height:14px;background:#4b3b8f;border-radius:8px"></i><i style="left:16px;top:56px;width:34%;height:14px;background:#4b3b8f;border-radius:8px"></i><i style="left:16px;top:84px;width:24%;height:12px;background:#4b3b8f;border-radius:99px"></i><i style="right:18px;top:24px;width:90px;height:110px;border-radius:50px 50px 12px 12px;background:#ffcfb3"></i></div>']
+  ];
+  document.getElementById("arch").innerHTML=A.map(function(a){
+    return '<article class="ac rv">'+a[4]+'<div class="t"><span class="tag mono">TYPE '+a[0]+'</span><br><b>'+a[1]+'</b><p>'+a[2]+'</p><small>맞는 업종: '+a[3]+'</small></div></article>';
+  }).join("");
+
+  /* explorer */
+  var st={q:"",lib:"전체",cond:"",cat:"전체",n:40};
+  var cats=["전체"].concat(Array.from(new Set(DATA.map(function(d){return d[1]}))));
+  function chips(el,list,key){
+    el.innerHTML=list.map(function(v){return '<button type="button" class="chip" aria-pressed="'+(st[key]===v)+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("");
+    el.onclick=function(e){var b=e.target.closest("button");if(!b)return;var v=b.getAttribute("data-v");st[key]=(key==="cond"&&st.cond===v)?"":v;st.n=40;chips(el,list,key);render()};
   }
-  bind("B"); bind("A");
-
-  var vD=document.getElementById("vD"), vM=document.getElementById("vM"), wraps=document.querySelectorAll(".frame-wrap");
-  function setMode(m){
-    wraps.forEach(function(w){w.classList.toggle("mobile",m)});
-    vM.setAttribute("aria-pressed",m); vD.setAttribute("aria-pressed",!m);
+  chips(document.getElementById("fLib"),["전체","React Bits","Magic UI"],"lib");
+  chips(document.getElementById("fCond"),["의존성 없음","WebGL 제외","WebGL만"],"cond");
+  chips(document.getElementById("fCat"),cats,"cat");
+  function pascal(s){return s.split("-").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
+  function cmd(d){return d[0]==="React Bits"?"npx shadcn@latest add @react-bits/"+pascal(d[2])+"-TS-TW":"pnpm dlx shadcn@latest add @magicui/"+d[2]}
+  function match(d){
+    if(st.lib!=="전체"&&d[0]!==st.lib)return false;
+    if(st.cat!=="전체"&&d[1]!==st.cat)return false;
+    var gl=/GL/.test(d[4]);
+    if(st.cond==="의존성 없음"&&d[3]!=="-")return false;
+    if(st.cond==="WebGL 제외"&&gl)return false;
+    if(st.cond==="WebGL만"&&!gl)return false;
+    if(st.q){var h=(d.join(" ")).toLowerCase();return st.q.toLowerCase().split(/\s+/).every(function(w){return h.indexOf(w)>-1})}
+    return true;
   }
-  vD.addEventListener("click",function(){setMode(false)});
-  vM.addEventListener("click",function(){setMode(true)});
+  function render(){
+    var r=DATA.filter(match);
+    document.getElementById("count").textContent=r.length+"개 / 전체 "+DATA.length+"개";
+    document.getElementById("list").innerHTML=r.slice(0,st.n).map(function(d,i){
+      var b=[];
+      b.push('<span class="bd '+(d[3]==="-"?"free":"")+'">'+(d[3]==="-"?"의존성 없음":esc(d[3]))+'</span>');
+      if(/GL/.test(d[4]))b.push('<span class="bd gl">WebGL</span>');else if(/C\b|C2/.test(d[4]))b.push('<span class="bd">canvas</span>');
+      if(/RM/.test(d[4]))b.push('<span class="bd rm">움직임 감소 대응</span>');
+      return '<div class="row"><div><div class="nm">'+esc(d[2])+'</div><div class="meta">'+esc(d[0])+' · '+esc(d[1])+'</div></div><div><div class="note">'+esc(d[5])+'</div>'+(d[6]?'<div class="props">'+esc(d[6])+'</div>':'')+'<div class="badges">'+b.join("")+'</div></div><button class="btn sm cp" type="button" data-cmd="'+esc(cmd(d))+'">설치 명령 복사</button></div>';
+    }).join("")||'<div class="row"><div class="note">조건에 맞는 컴포넌트가 없다.</div></div>';
+    document.getElementById("moreBtn").style.display=r.length>st.n?"":"none";
+  }
+  var qt;document.getElementById("q").addEventListener("input",function(e){clearTimeout(qt);qt=setTimeout(function(){st.q=e.target.value.trim();st.n=40;render()},150)});
+  document.getElementById("moreBtn").addEventListener("click",function(){st.n+=60;render()});
+  function copy(text,btn,label){function done(){btn.textContent="복사됨";setTimeout(function(){btn.textContent=label},1400)}try{navigator.clipboard.writeText(text).then(done,function(){})}catch(e){}}
+  document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest("button[data-cmd]");if(b)copy(b.getAttribute("data-cmd"),b,"설치 명령 복사")});
+  document.getElementById("copy").addEventListener("click",function(e){copy(document.getElementById("cmd").textContent,e.currentTarget,"명령 복사")});
+  render();
 
-  var cmd=document.getElementById("cmd");
-  cmd.textContent="npx skills add "+REPO_ID+"/webdesign-reference-playbook -g -y";
-  document.getElementById("copy").addEventListener("click",function(e){
-    var b=e.currentTarget;
-    function done(){b.textContent="복사됨";setTimeout(function(){b.textContent="명령 복사"},1600)}
-    try{ navigator.clipboard.writeText(cmd.textContent).then(done,function(){}) }catch(err){}
-  });
+  /* before/after analyzer */
+  var EN=[/in today'?s (fast[- ]paced|digital)/i,/let'?s dive in/i,/\bseamless(ly)?\b/i,/cutting[- ]edge/i,/game[- ]chang/i,/\brobust\b/i,/\bunlock\b/i,/\belevate\b/i,/\bleverage\b/i];
+  var KO=["혁신적인","차별화된","최상의","최고의 서비스","압도적인","프리미엄 서비스","원스톱","새로운 기준","를 넘어","고객 감동","지금 바로","놓치지 마세요","새로운 가능성","최적의 솔루션"];
+  function analyze(src){
+    var doc=new DOMParser().parseFromString(src,"text/html"),css=Array.prototype.map.call(doc.querySelectorAll("style"),function(s){return s.textContent}).join("\n"),low=src.toLowerCase(),o=[];
+    function add(l,n,d){o.push({l:l,n:n,d:d})}
+    var vp=!!doc.querySelector('meta[name="viewport"]');add(vp?"PASS":"FAIL","viewport 설정",vp?"있음":"없음, 모바일에서 축소되어 보임");
+    var lang=!!doc.documentElement.getAttribute("lang");add(lang?"PASS":"WARN","문서 언어",lang?"지정됨":"html lang 없음");
+    var h1=doc.querySelectorAll("h1").length;add(h1===1?"PASS":"WARN","H1 개수",h1+"개");
+    var imgs=Array.prototype.slice.call(doc.querySelectorAll("img"));
+    var na=imgs.filter(function(i){return !i.hasAttribute("alt")}).length;add(na?"FAIL":"PASS","이미지 대체 텍스트",na?na+"개 없음":"모두 있음");
+    var ns=imgs.filter(function(i){return !(i.getAttribute("width")&&i.getAttribute("height"))}).length;add(ns?"WARN":"PASS","이미지 크기 속성",ns?ns+"개 없음, 레이아웃 흔들림":"모두 있음");
+    var em=Array.prototype.filter.call(doc.querySelectorAll("a,button"),function(e){return !((e.textContent||"").trim()||e.getAttribute("aria-label")||e.getAttribute("title")||e.querySelector("img[alt]"))}).length;add(em?"FAIL":"PASS","빈 링크·버튼",em?em+"개":"없음");
+    if(/@keyframes|animation\s*:|transition\s*:/.test(css)){var rm=low.indexOf("prefers-reduced-motion")>-1;add(rm?"PASS":"FAIL","움직임 감소 대응",rm?"처리됨":"규칙 없음")}
+    if(css.indexOf(":hover")>-1){var g=/hover:\s*hover/.test(css);add(g?"PASS":"WARN","hover 전용 효과",g?"지원 기기에서만":"터치 대체 필요")}
+    var w=(css.match(/(?:^|[^-\w])(?:min-)?width\s*:\s*(\d{3,4})px/g)||[]).filter(function(m){return parseInt(m.match(/(\d{3,4})px/)[1],10)>375});add(w.length?"WARN":"PASS","고정 폭",w.length?"375px 초과 "+w.length+"개":"없음");
+    var t=[];Array.prototype.forEach.call(doc.body?doc.body.querySelectorAll("*"):[],function(e){if(!e.children.length&&e.textContent.trim())t.push(e.textContent.trim())});imgs.forEach(function(i){if(i.alt)t.push(i.alt)});
+    var f=t.filter(function(x){return EN.some(function(r){return r.test(x)})||KO.some(function(k){return x.indexOf(k)>-1})});add(f.length?"WARN":"PASS","카피 슬롭",f.length?f.length+"줄: "+f[0].slice(0,24)+"…":"없음");
+    return o;
+  }
+  function score(r){var s=100;r.forEach(function(x){if(x.l==="FAIL")s-=15;else if(x.l==="WARN")s-=5});return Math.max(0,s)}
+  function bind(k){
+    var ta=document.getElementById("ed"+k),fr=document.getElementById("f"+k),ul=document.getElementById("list"+k),sc=document.getElementById("score"+k),t;
+    ta.value=document.getElementById("src"+k).textContent.replace(/^\n/,"");
+    function run(){var r=analyze(ta.value);fr.srcdoc=ta.value;sc.innerHTML=score(r)+"<small> /100</small>";ul.innerHTML=r.map(function(x){return '<li><span class="lv '+x.l+' mono">'+x.l+'</span><div class="ck"><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></div></li>'}).join("")}
+    ta.addEventListener("input",function(){clearTimeout(t);t=setTimeout(run,250)});run();
+  }
+  bind("B");bind("A");
+  var vD=document.getElementById("vD"),vM=document.getElementById("vM");
+  function mode(m){document.querySelectorAll(".fw").forEach(function(w){w.classList.toggle("mobile",m)});vM.setAttribute("aria-pressed",m);vD.setAttribute("aria-pressed",!m)}
+  vD.onclick=function(){mode(false)};vM.onclick=function(){mode(true)};
 
-  var items=document.querySelectorAll(".rv");
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
-    })},{threshold:.12});
-    items.forEach(function(el){io.observe(el)});
-  } else { items.forEach(function(el){el.classList.add("in")}); }
+  /* rubric */
+  var R=[["비주얼 디자인",[["콘셉트가 업종·대상에 맞음","이 모양이 왜 이 사업에 맞는지 한 문장으로 설명된다",10],["타이포그래피","H1이 본문의 4배 이상, 서체 2종 이하, 한글 keep-all",10],["독창성","템플릿 흔한 수가 아닌 기억에 남는 요소 하나",10]]],
+          ["정보 구성",[["구성 요소 완성도","아이콘·카드·버튼이 같은 스타일과 둥글기",8],["레이아웃과 접근","첫 화면에서 핵심 행동까지 한 번에, 섹션 순서가 논리적",12],["사용성·가독성","대비 4.5:1, 터치 영역 44px, 375px 가로 스크롤 없음",10]]],
+          ["기술",[["목적 있는 인터랙션","모든 움직임에 역할이 있고 움직임 감소 버전이 있다",10],["가볍게 최신 기법","시그니처 효과 하나 이하, 미디어 지연 로딩, 안 쓰는 라이브러리 없음",10]]],
+          ["웹 아이덴티티",[["시각 아이덴티티","브랜드 색·로고·서체를 일관되게 사용",10],["언어 아이덴티티","제목과 버튼 문구가 이 브랜드에만 맞는 말, 슬롭 검사 통과",10]]]];
+  document.getElementById("rubList").innerHTML=R.map(function(a,i){var tot=a[1].reduce(function(s,x){return s+x[2]},0);return '<div class="area rv"><h3><span>'+a[0]+'</span><span class="mono note">'+tot+'점</span></h3>'+a[1].map(function(x,j){return '<label><input type="checkbox" data-p="'+x[2]+'"><span>'+x[0]+'<small>'+x[1]+'</small></span><em>'+x[2]+'</em></label>'}).join("")+'</div>'}).join("");
+  document.getElementById("rubList").addEventListener("change",function(){var s=0;document.querySelectorAll("#rubList input:checked").forEach(function(c){s+=+c.getAttribute("data-p")});document.getElementById("rScore").textContent=s;document.getElementById("rBar").style.width=s+"%";document.getElementById("rVerdict").textContent=s>=85?"포트폴리오급. 납품 가능.":s>=70?"납품 가능, 남은 항목 수정 목록과 함께.":"아직 보류. 빠진 항목부터.";});
+
+  /* reveal */
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add("in")});
 })();
 </script>
 </body>

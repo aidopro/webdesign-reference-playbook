@@ -16,8 +16,8 @@ Selection limits: one signature effect per page; ThreeUI-class hero only when th
 
 License quick map (verify before shipping):
 - Uiverse: MIT stated on the site
-- React Bits: MIT + Commons Clause stated
-- Magic UI: free open source stated, license type not stated
-- 21st.dev: per component author plus Terms
-- ThreeUI: open source claim, terms not read
+- React Bits: MIT + Commons Clause (read): use in sites/apps OK, selling the components themselves not OK
+- Magic UI: MIT (read)
+- 21st.dev: each component's own license + credit author; 21st demo media not reusable (Terms read)
+- ThreeUI: Community free; Pro paid, commercial use OK, no resale of source
 - Codrops: not reusable without explicit permission

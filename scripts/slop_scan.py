@@ -77,4 +77,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows consoles (cp949 etc.) cannot print emoji; never crash mid-report.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -17,7 +17,8 @@ Or copy this folder to `~/.claude/skills/webdesign-reference-playbook`.
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | the workflow: discover skills, intake, reference choice, effect protocol, build rules, QA, report, unslop |
-| `references/sites.md` | the 10 reference sites with verified facts and stated gaps |
+| `references/sites.md` | short catalog of the 10 reference sites with URLs |
+| `references/archive/` | one-time analysis of the sites (galleries, libraries, install, props, licenses, pick-by-goal) so the sites need not be reopened |
 | `references/prompts.md` | 3 guide prompts written out in full plus 2 add-ons |
 | `references/motion-recipes.md` | reduced motion, touch-safe hover, scroll reveal, marquee, WebGL rules |
 | `references/qa-checklist.md` | manual 375/768/1280 checklist |

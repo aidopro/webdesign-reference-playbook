@@ -51,7 +51,14 @@ Run searches for the project's actual need (stack, page type, a11y, SEO). If not
 | Service flows (sign-up, search, dashboard) | Refero | screenshot library with search, for app-style screens |
 | Effects and code | Codrops, React Bits, 21st.dev, Magic UI, Uiverse, ThreeUI | see `references/sites.md` |
 
-Details, verified facts and known access limits for each site are in `references/sites.md`. Treat anything marked "unverified" there as a hypothesis to check, not a fact.
+**Archive first, never reopen the sites.** The sites were analyzed once and the findings are stored in `references/archive/` (start with its `README.md`). Use those notes as the source of truth. Reopen a site only if the user asks for a refresh or a needed fact is marked `UNKNOWN` and matters for the task; then update the archive and its snapshot date. Notes older than 90 days may be stale for counts, plans and component lists.
+
+- `archive/design-galleries.md`: Supahero, Webzibition, GDWEB, Refero (structure, taxonomy, hero archetypes)
+- `archive/component-libraries.md`: React Bits, Magic UI, 21st.dev, Uiverse, ThreeUI (install, props, licenses)
+- `archive/codrops-effects.md`: effect ideas in neutral terms, with a licensing warning
+- `archive/pick-by-goal.md`: goal to reference and effect, plus a license quick map
+
+`references/sites.md` keeps the short catalog and URLs.
 
 ### Reference log (required before any layout or styling)
 

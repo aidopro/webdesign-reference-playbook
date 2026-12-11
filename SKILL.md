@@ -15,7 +15,7 @@ Distilled from the CORE CLASS guide "감각적인 웹사이트를 만드는 레�
 4. Respect `prefers-reduced-motion`.
 5. Report tested and untested items separately. Do not claim a result that was not run.
 6. Pages must pass the unslop step (section 8) before delivery.
-7. No design work before the reference log (section 2) is filled. Passing `qa_check.py` and `slop_scan.py` proves a page is clean, not that it has a design direction. If the galleries could not be opened, say so in the report instead of skipping silently.
+7. No design work before the reference log (section 2) is filled. Passing `qa_check.py` and `slop_scan.py` proves a page is clean, not that it has a design direction. If the archive has nothing for this page type and the galleries could not be opened, say so in the report instead of skipping silently.
 
 ## 0. Discover existing skills first (find-skills)
 
@@ -62,7 +62,7 @@ Run searches for the project's actual need (stack, page type, a11y, SEO). If not
 
 ### Reference log (required before any layout or styling)
 
-Open the galleries in a browser and fill this. Screenshots or entry names count as evidence; memory does not.
+Fill this from the stored archive (`references/archive/`), not by reopening the sites. Entry names and hero archetypes recorded there count as evidence. Reopen a gallery only for a refresh the user asked for, or when the archive has nothing for this page type; in that case view 5+ entries, then add what you learned to the archive.
 
 ```
 Page type:        e.g. small studio landing, product hero, booking flow

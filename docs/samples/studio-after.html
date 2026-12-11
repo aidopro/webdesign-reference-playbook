@@ -5,139 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>소담 필라테스 | 성수동 4인 소그룹 필라테스 (예시)</title>
 <meta name="description" content="성수역 3번 출구 도보 4분. 한 반 최대 4명, 기구 필라테스 소그룹 수업. 첫 체험 수업 예약 가능. 이 페이지는 스킬 시연용 가상 예시입니다.">
+<!--
+Reference principles (from Supahero and Codrops Webzibition, 2026-12-11), rules not pixels:
+1. Oversized display type owns the first screen (TIMELESS CRAFT, DID GLOBAL CINEMA, motion designer)
+2. Line-art illustration drawn in, no stock photo (TIMELESS CRAFT)
+3. One loud accent color only (Lando Norris lime, Red Antler red)
+4. Pill-shaped minimal nav that stays out of the way (Fitlab)
+5. Small live info card pinned in a corner of the hero (Fitlab)
+Effects are written here in plain CSS/JS: split-line reveal (idea from React Bits Split Text),
+SVG stroke draw, CSS marquee (idea from Magic UI Marquee). No third-party code copied.
+-->
 <style>
-:root{--bg:#f7f3ec;--ink:#1f1d1a;--mute:#5f5a52;--line:#ddd5c8;--acc:#2f5d50;--acc-ink:#fff;--card:#fffdf9;--pad:clamp(20px,5vw,56px)}
+:root{--bone:#ece6db;--ink:#141310;--mute:#5d574d;--line:#cfc6b6;--hot:#ff4a1c;--pad:clamp(18px,4vw,48px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
-header{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
-.logo{font-weight:800;letter-spacing:-.01em;text-decoration:none;font-size:18px}
-header nav{display:flex;gap:4px}
-header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);font-size:15px;border-radius:8px}
-@media (hover:hover) and (pointer:fine){header nav a:hover{color:var(--ink);background:var(--card)}}
-@media (max-width:560px){header nav a:not(.cta-s){display:none}}
-.cta-s{border:1px solid var(--ink);color:var(--ink)!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em}
+.pad{padding-left:var(--pad);padding-right:var(--pad)}
 
-.hero{display:grid;gap:32px;padding:clamp(32px,8vw,96px) 0 clamp(40px,6vw,72px)}
-@media (min-width:860px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}}
-.kicker{font-size:14px;color:var(--acc);font-weight:700;margin:0}
-h1{font-size:clamp(34px,6.4vw,64px);line-height:1.15;letter-spacing:-.025em;margin:12px 0 18px;font-weight:800}
-.lead{font-size:clamp(16px,2.1vw,19px);color:var(--mute);margin:0 0 28px;max-width:34em}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:1px solid var(--line);background:var(--card)}
-.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-@media (hover:hover) and (pointer:fine){.btn{transition:transform .2s ease-out}.btn:hover{transform:translateY(-2px)}}
-.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
-.proof b{display:block;font-size:clamp(22px,3.6vw,30px);line-height:1.2}
-.proof span{font-size:13px;color:var(--mute)}
-.visual{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#d9cdb9}
-.visual svg{width:100%;height:100%;display:block}
+/* nav: pills */
+.nav{position:fixed;inset:14px var(--pad) auto;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(236,230,219,.82);backdrop-filter:blur(8px);border:1px solid var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.pill.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.nav .group{display:flex;gap:6px}
+@media (max-width:600px){.nav .group .pill:not(.hot){display:none}}
+@media (hover:hover) and (pointer:fine){.pill{transition:background .2s,color .2s}.pill:not(.hot):hover{background:var(--ink);color:var(--bone)}}
 
-section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(24px,4vw,36px);line-height:1.3;letter-spacing:-.015em;margin:0 0 12px}
-.sub{color:var(--mute);margin:0 0 32px;max-width:36em}
-.grid{display:grid;gap:16px}
-@media (min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.item h3{margin:0 0 6px;font-size:18px}
-.item p{margin:0;color:var(--mute);font-size:15px}
-.item .price{display:block;margin-top:14px;font-weight:800;font-size:20px;color:var(--ink)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:84px;padding-bottom:clamp(20px,4vw,40px);overflow:hidden}
+.big4{position:absolute;right:-.06em;top:50%;transform:translateY(-55%);font-weight:900;font-size:clamp(340px,62vw,880px);line-height:.8;color:var(--hot);letter-spacing:-.06em;z-index:0;user-select:none}
+.reformer{position:relative;z-index:1;width:min(78vw,420px);height:auto;margin-bottom:auto}
+.reformer path,.reformer line,.reformer circle,.reformer rect{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kicker{position:relative;z-index:2;margin:0 0 10px;font-size:13px;text-transform:uppercase}
+h1{position:relative;z-index:2;margin:0;font-weight:900;font-size:clamp(60px,min(15vw,21vh),236px);line-height:1.08;letter-spacing:-.055em}
+h1 .ln{display:block}
+h1 .ln+.ln{margin-top:-.12em}
+h1 .ln>span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+h1 .ln:nth-child(2)>span{animation-delay:.12s}
+h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
+@keyframes up{from{opacity:0;transform:translateY(.35em);filter:blur(8px)}}
+.hero-foot{position:relative;z-index:2;display:grid;gap:18px;margin-top:clamp(18px,3vw,32px)}
+@media (min-width:860px){.live{position:absolute;right:var(--pad);bottom:clamp(20px,4vw,40px)}}
+.lead{margin:0;max-width:30em;font-size:clamp(16px,1.8vw,19px);color:var(--mute)}
+.lead b{color:var(--ink)}
 
-ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
-@media (min-width:720px){ol.steps{grid-template-columns:repeat(3,1fr)}}
-ol.steps li{counter-increment:s;padding:20px 0 0;border-top:2px solid var(--ink)}
-ol.steps li::before{content:"0" counter(s);font-weight:800;color:var(--acc);display:block;margin-bottom:6px}
+/* live card */
+.live{background:var(--ink);color:var(--bone);border-radius:20px;padding:16px 18px;width:min(100%,320px);display:grid;gap:10px}
+.live .t{font-size:12px;color:#b9b2a5;display:flex;justify-content:space-between;gap:12px}
+.live .t i{font-style:normal;display:inline-flex;align-items:center;gap:6px;color:var(--hot)}
+.live .t i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.live strong{font-size:20px;line-height:1.3}
+.seats{display:flex;gap:6px}
+.seats span{flex:1;height:10px;border-radius:99px;background:#3a3732}
+.seats span.on{background:var(--bone)}
+.live a{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:999px;background:var(--hot);color:#fff;font-weight:800;text-decoration:none}
 
-.visit{display:grid;gap:24px}
-@media (min-width:720px){.visit{grid-template-columns:1fr 1fr}}
-dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:10px 16px}
-dt{color:var(--mute)} dd{margin:0}
-footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+/* marquee */
+.marquee{border-block:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--bone)}
+.marquee .track{display:inline-flex;gap:40px;padding:14px 0;animation:mq 28s linear infinite;font-weight:800;font-size:clamp(18px,2.4vw,26px)}
+.marquee b{color:var(--hot)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s ease-out}
+/* classes */
+section{padding-block:clamp(64px,10vw,128px)}
+.label{font-size:13px;text-transform:uppercase;color:var(--mute);margin:0 0 20px}
+h2{font-size:clamp(36px,7vw,96px);line-height:.95;letter-spacing:-.045em;margin:0 0 clamp(28px,5vw,56px);font-weight:900}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:22px 0;border-bottom:1.5px solid var(--ink);align-items:baseline}
+@media (min-width:760px){.row{grid-template-columns:110px 1.2fr 1.6fr auto}}
+.row .n{font-weight:900;font-size:clamp(28px,4vw,44px);color:var(--hot);line-height:1}
+.row h3{margin:0;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em}
+.row p{margin:0;color:var(--mute);grid-column:2}
+@media (min-width:760px){.row p{grid-column:auto}}
+.row .price{grid-column:2;font-weight:900;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
+@media (min-width:760px){.row .price{grid-column:auto;text-align:right}}
+
+/* how + visit */
+.split{display:grid;gap:40px}
+@media (min-width:860px){.split{grid-template-columns:1fr 1fr}}
+ol.how{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.how li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+ol.how li::before{content:counter(s,decimal-leading-zero);font-weight:900;color:var(--hot);font-size:22px;line-height:1.3}
+dl{margin:0;display:grid;grid-template-columns:5em 1fr;gap:12px 16px;font-size:17px}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+
+/* closing */
+.closing{background:var(--hot);color:#fff;text-align:left}
+.closing h2{color:#fff;margin-bottom:24px}
+.closing .pill{background:#fff;color:var(--ink);border-color:#fff;min-height:56px;padding:0 28px;font-size:17px}
+footer{padding-block:28px 40px;color:var(--mute);font-size:13px}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease-out,transform .8s ease-out}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+@media (prefers-reduced-motion:reduce){
+  h1 .ln>span{animation:none;opacity:1;transform:none;filter:none}
+  .marquee .track{animation:none}
+  .live .t i::before{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .reformer *{stroke-dashoffset:0!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="logo" href="#top">소담 필라테스</a>
-    <nav aria-label="주요 메뉴"><a href="#class">수업</a><a href="#visit">오시는 길</a><a class="cta-s" href="#book">체험 예약</a></nav>
-  </header>
-</div>
+<nav class="nav" aria-label="주요 메뉴">
+  <a class="pill" href="#top">소담 필라테스</a>
+  <div class="group"><a class="pill" href="#class">수업</a><a class="pill" href="#visit">오시는 길</a><a class="pill hot" href="#book">체험 예약</a></div>
+</nav>
 
 <main id="top">
-  <div class="wrap">
-    <div class="hero">
+  <header class="hero pad">
+    <div class="big4" aria-hidden="true">4</div>
+    <svg class="reformer" viewBox="0 0 620 260" width="620" height="260" role="img" aria-label="필라테스 리포머 기구 선 그림">
+      <rect x="20" y="150" width="580" height="34" rx="10"/>
+      <line x1="60" y1="184" x2="60" y2="232"/><line x1="560" y1="184" x2="560" y2="232"/>
+      <rect x="230" y="122" width="170" height="28" rx="8"/>
+      <rect x="250" y="92" width="44" height="30" rx="10"/>
+      <path d="M560 150 V60 h-30"/>
+      <path d="M40 150 V70 q0 -24 24 -24 h60"/>
+      <path d="M64 46 L300 104"/><path d="M64 46 L330 112"/>
+      <path d="M400 136 h28 l6 -8 l6 16 l6 -16 l6 16 l6 -16 l6 16 l6 -8 h40"/>
+      <circle cx="60" cy="236" r="6"/><circle cx="560" cy="236" r="6"/>
+    </svg>
+    <p class="kicker mono">Seongsu · Reformer · Small group</p>
+    <h1><span class="ln"><span>한 반에</span></span><span class="ln"><span><em>4</em>명.</span></span></h1>
+    <div class="hero-foot">
+      <p class="lead">더 받지 않습니다. 강사 한 명이 50분 동안 <b>네 사람의 자세만</b> 봅니다. 허리나 어깨가 불편하면 첫 상담에서 말씀해 주세요. 그날 동작을 바꿉니다.</p>
+      <aside class="live" aria-label="오늘 수업 남은 자리">
+        <div class="t mono"><span>TODAY 19:30 · 소그룹</span><i>LIVE</i></div>
+        <strong>4자리 중 1자리 남음</strong>
+        <div class="seats" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <a href="#book">체험 수업 예약 · 20,000원</a>
+      </aside>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>평일 07:00 – 22:00</span><b>●</b><span>한 반 최대 4명</span><b>●</b><span>성수역 3번 출구 도보 4분</span><b>●</b><span>50분 수업</span><b>●</b><span>건물 뒤 무료 주차 2대</span><b>●</b>
+    <span>평일 07:00 – 22:00</span><b>●</b><span>한 반 최대 4명</span><b>●</b><span>성수역 3번 출구 도보 4분</span><b>●</b><span>50분 수업</span><b>●</b><span>건물 뒤 무료 주차 2대</span><b>●</b>
+  </div></div>
+
+  <section id="class" class="pad">
+    <p class="label mono">Classes</p>
+    <h2 class="rv">수업은<br>세 가지.</h2>
+    <div class="rows">
+      <div class="row rv"><span class="n">01</span><h3>체험 수업</h3><p>상담 10분과 수업 40분. 몸 상태를 보고 반을 추천합니다.</p><span class="price">20,000원</span></div>
+      <div class="row rv"><span class="n">02</span><h3>4인 소그룹</h3><p>주 2회, 8회권. 같은 시간대, 같은 강사로 고정됩니다.</p><span class="price">280,000원</span></div>
+      <div class="row rv"><span class="n">03</span><h3>1:1 개인</h3><p>통증 관리나 재활이 목적이면 개인 수업을 권합니다.</p><span class="price">회당 70,000원</span></div>
+    </div>
+  </section>
+
+  <section id="visit" class="pad">
+    <div class="split">
       <div>
-        <p class="kicker">성수동 · 기구 필라테스 소그룹</p>
-        <h1>한 반 4명까지만 받습니다.</h1>
-        <p class="lead">강사가 50분 동안 네 사람의 자세를 모두 봅니다. 허리나 어깨가 불편하면 첫 상담에서 말씀해 주세요. 그날 동작을 바꿔 드립니다.</p>
-        <div class="btns">
-          <a class="btn pri" href="#book">체험 수업 예약</a>
-          <a class="btn" href="#class">수업과 가격 보기</a>
-        </div>
-        <div class="proof">
-          <div><b>4명</b><span>한 반 최대 인원</span></div>
-          <div><b>50분</b><span>수업 1회</span></div>
-          <div><b>도보 4분</b><span>성수역 3번 출구</span></div>
-        </div>
+        <p class="label mono">How to book</p>
+        <ol class="how rv">
+          <li>카카오톡 채널에 희망 요일과 시간대를 보냅니다.</li>
+          <li>스튜디오가 빈자리를 확인해 확정 메시지를 드립니다.</li>
+          <li>편한 운동복으로 오세요. 미끄럼 방지 양말은 드립니다.</li>
+        </ol>
       </div>
-      <div class="visual" role="img" aria-label="리포머 기구 네 대가 놓인 밝은 스튜디오 일러스트">
-        <svg viewBox="0 0 400 500" width="400" height="500" aria-hidden="true">
-          <rect width="400" height="500" fill="#e6dccb"/><rect y="330" width="400" height="170" fill="#cbbba1"/>
-          <rect x="40" y="60" width="140" height="210" rx="8" fill="#f7f3ec"/><rect x="220" y="60" width="140" height="210" rx="8" fill="#f7f3ec"/>
-          <g fill="#2f5d50"><rect x="40" y="360" width="150" height="16" rx="8"/><rect x="210" y="360" width="150" height="16" rx="8"/><rect x="40" y="420" width="150" height="16" rx="8"/><rect x="210" y="420" width="150" height="16" rx="8"/></g>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <section id="class">
-    <div class="wrap">
-      <h2 class="rv">수업은 세 가지입니다</h2>
-      <p class="sub rv">모든 수업은 리포머와 체어를 씁니다. 처음이라면 체험 수업부터 들어 보세요.</p>
-      <div class="grid">
-        <article class="item rv"><h3>체험 수업</h3><p>상담 10분과 수업 40분. 몸 상태를 보고 반을 추천합니다.</p><span class="price">20,000원</span></article>
-        <article class="item rv"><h3>4인 소그룹</h3><p>주 2회, 8회권. 같은 시간대 같은 강사로 고정됩니다.</p><span class="price">280,000원</span></article>
-        <article class="item rv"><h3>1:1 개인</h3><p>통증 관리나 재활 목적이면 개인 수업을 권합니다.</p><span class="price">회당 70,000원</span></article>
+      <div>
+        <p class="label mono">Visit</p>
+        <dl class="rv">
+          <dt>주소</dt><dd>서울 성동구 성수이로 00, 2층 (예시)</dd>
+          <dt>운영</dt><dd>평일 07:00–22:00, 토 09:00–15:00</dd>
+          <dt>주차</dt><dd>건물 뒤편 2대, 수업 시간 동안 무료</dd>
+          <dt>엘리베이터</dt><dd>있음</dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section id="book">
-    <div class="wrap">
-      <h2 class="rv">체험 예약은 이렇게 진행됩니다</h2>
-      <p class="sub rv">카카오톡으로 원하는 요일만 보내 주시면 됩니다.</p>
-      <ol class="steps">
-        <li class="rv">카카오톡 채널에 희망 요일과 시간대를 보냅니다.</li>
-        <li class="rv">스튜디오가 빈자리를 확인해 확정 메시지를 드립니다.</li>
-        <li class="rv">편한 운동복으로 오시면 됩니다. 양말은 미끄럼 방지용을 드립니다.</li>
-      </ol>
-      <p style="margin-top:28px"><a class="btn pri" href="#book">카카오톡으로 예약 문의</a></p>
-    </div>
-  </section>
-
-  <section id="visit">
-    <div class="wrap visit">
-      <div><h2 class="rv">오시는 길</h2><p class="sub rv">건물 2층입니다. 엘리베이터가 있습니다.</p></div>
-      <dl class="rv">
-        <dt>주소</dt><dd>서울 성동구 성수이로 00, 2층 (예시)</dd>
-        <dt>운영</dt><dd>평일 07:00–22:00, 토 09:00–15:00</dd>
-        <dt>주차</dt><dd>건물 뒤편 2대, 수업 시간 동안 무료</dd>
-      </dl>
-    </div>
+  <section id="book" class="closing pad">
+    <h2 class="rv">첫 수업은<br>20,000원.</h2>
+    <a class="pill" href="#book">카카오톡으로 예약 문의</a>
   </section>
 </main>
 
-<footer><div class="wrap">소담 필라테스는 Web Design Reference Playbook 시연을 위한 가상 예시입니다. 가격과 주소는 실제가 아닙니다.</div></footer>
+<footer class="pad">소담 필라테스는 Web Design Reference Playbook 시연을 위한 가상 예시입니다. 가격, 주소, 남은 자리는 실제가 아닙니다.</footer>
 
 <script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// SVG line draw (TIMELESS CRAFT-style line art)
+document.querySelectorAll('.reformer *').forEach((el,i)=>{
+  const len=el.getTotalLength?el.getTotalLength():0; if(!len||reduce)return;
+  el.style.strokeDasharray=len; el.style.strokeDashoffset=len;
+  el.style.transition=`stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) ${.3+i*.08}s`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.strokeDashoffset=0));
+});
+// Scroll reveal
 const els=document.querySelectorAll('.rv');
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'))}
+if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))}
 </script>
 </body>

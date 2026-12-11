@@ -102,7 +102,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
     <p class="sub">스킬에 들어 있는 <code>qa_check.py</code>와 <code>slop_scan.py</code>를 두 파일에 그대로 돌린 결과입니다.</p>
     <div class="scores">
       <div class="sc b"><div class="t">BEFORE</div><dl><dt>QA 실패(FAIL)</dt><dd>4</dd><dt>QA 경고(WARN)</dt><dd>6</dd><dt>상투적 문구</dt><dd>9줄 / 18줄</dd></dl></div>
-      <div class="sc a"><div class="t">AFTER</div><dl><dt>QA 실패(FAIL)</dt><dd>0</dd><dt>QA 경고(WARN)</dt><dd>1</dd><dt>상투적 문구</dt><dd>0줄 / 45줄</dd></dl></div>
+      <div class="sc a"><div class="t">AFTER</div><dl><dt>QA 실패(FAIL)</dt><dd>0</dd><dt>QA 경고(WARN)</dt><dd>1</dd><dt>상투적 문구</dt><dd>0줄 / 73줄</dd></dl></div>
     </div>
     <p class="hint">AFTER의 경고 1건은 <code>min-width:720px</code> 같은 미디어 쿼리 안의 숫자를 고정 폭으로 센 것입니다. 실제로 옆으로 넘치는지는 위 모바일 375 화면에서 직접 확인할 수 있습니다.</p>
 
@@ -111,9 +111,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
     <table>
       <thead><tr><th>항목</th><th>BEFORE</th><th>AFTER</th></tr></thead>
       <tbody>
-        <tr><td data-h="항목">첫 문장</td><td class="b" data-h="BEFORE">혁신적인 필라테스의 새로운 기준</td><td class="a" data-h="AFTER">한 반 4명까지만 받습니다.<span class="r">8. Unslop: 막연한 최상급 대신 확인 가능한 사실</span></td></tr>
+        <tr><td data-h="항목">첫 문장</td><td class="b" data-h="BEFORE">혁신적인 필라테스의 새로운 기준</td><td class="a" data-h="AFTER">한 반에 4명.<span class="r">8. Unslop: 막연한 최상급 대신 확인 가능한 사실</span></td></tr>
+        <tr><td data-h="항목">디자인 방향</td><td class="b" data-h="BEFORE">레퍼런스 없이 흔한 보라색 그라데이션과 카드 3개</td><td class="a" data-h="AFTER">화면을 채우는 초대형 글자, 선으로 그린 리포머 기구, 주황 강조색 하나, 알약 모양 메뉴, 오른쪽 아래 실시간 자리 카드<span class="r">2. 레퍼런스: Supahero 히어로 14개와 Codrops Webzibition의 Fitlab에서 3곳 이상 반복된 규칙만 가져옴</span></td></tr>
         <tr><td data-h="항목">버튼</td><td class="b" data-h="BEFORE">Get Started (계속 커졌다 작아짐)</td><td class="a" data-h="AFTER">체험 수업 예약<span class="r">4. Hero: 행동이 분명한 주 버튼 하나</span></td></tr>
-        <tr><td data-h="항목">근거</td><td class="b" data-h="BEFORE">최상의 강사진, 고객 감동</td><td class="a" data-h="AFTER">4명 · 50분 · 도보 4분, 수업별 가격<span class="r">4. Hero: 첫 스크롤 안에 숫자로 된 근거</span></td></tr>
+        <tr><td data-h="항목">근거</td><td class="b" data-h="BEFORE">최상의 강사진, 고객 감동</td><td class="a" data-h="AFTER">"오늘 19:30 · 4자리 중 1자리 남음" 카드, 수업별 가격<span class="r">4. Hero: 첫 스크롤 안에 숫자로 된 근거</span></td></tr>
         <tr><td data-h="항목">모바일</td><td class="b" data-h="BEFORE">폭 1200px 고정, 옆으로 넘침</td><td class="a" data-h="AFTER">화면 폭에 맞춰 1열로 바뀜<span class="r">Hard rule 3: 모바일 우선</span></td></tr>
         <tr><td data-h="항목">마우스 올리기</td><td class="b" data-h="BEFORE">"자세히 보기"가 마우스를 올려야만 보임</td><td class="a" data-h="AFTER">모든 내용이 처음부터 보임<span class="r">Hard rule 3: hover만으로 내용 숨기지 않기</span></td></tr>
         <tr><td data-h="항목">움직임</td><td class="b" data-h="BEFORE">버튼이 끝없이 깜빡임, 끄는 방법 없음</td><td class="a" data-h="AFTER">스크롤할 때 한 번만 부드럽게 등장, 동작 줄이기 설정 존중<span class="r">Hard rule 4: prefers-reduced-motion</span></td></tr>

@@ -32,9 +32,9 @@ h1{font-size:clamp(26px,4.6vw,44px);line-height:1.2;letter-spacing:-.02em;margin
 @media (max-width:700px){.viewer.side{grid-template-columns:1fr}}
 .viewer.slider .pane,.viewer.toggle .pane{grid-area:1/1}
 .pane{position:relative;min-width:0;background:#222;border-radius:12px;overflow:hidden}
-.pane .canvas{transform-origin:0 0;position:absolute;top:0;left:0}
+.pane .canvas{transform-origin:0 0;position:absolute;top:36px;left:0}
 .pane iframe{display:block;border:0;background:#fff}
-.label{position:absolute;top:10px;z-index:3;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;padding:6px 10px;border-radius:6px;pointer-events:none}
+.label{position:absolute;top:8px;z-index:3;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;padding:6px 10px;border-radius:6px;pointer-events:none}
 .label.b{left:10px;background:var(--bad);color:#1a0905}
 .label.a{right:10px;background:var(--acc);color:var(--acc-ink)}
 .viewer.side .label.a{left:10px;right:auto}
@@ -142,7 +142,7 @@ function layout(){
     f.style.width=W+'px'; f.style.height=H+'px';
     c.style.transform=`scale(${s})`;
     c.style.left=Math.max(0,(p.clientWidth-W*s)/2)+'px';
-    p.style.height=H*s+'px';
+    p.style.height=H*s+36+"px";
   });
   setCut(+range.value);
 }

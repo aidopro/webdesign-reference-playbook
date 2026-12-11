@@ -178,17 +178,22 @@ knob.addEventListener('pointerdown',e=>{
 
 // Scroll sync by ratio, since the two pages differ in length. Needs same origin (GitHub Pages or a local server).
 let lock=false;
-frames.forEach((f,i)=>f.addEventListener('load',()=>{
+function hook(f,i){
   try{
-    f.contentWindow.addEventListener('scroll',()=>{
+    const w=f.contentWindow;
+    if(w.__synced||w.location.href==='about:blank')return;
+    w.__synced=true;
+    w.addEventListener('scroll',()=>{
       if(lock||!$('sync').checked)return;
-      const a=f.contentWindow, b=frames[1-i].contentWindow;
-      const r=a.scrollY/Math.max(1,a.document.documentElement.scrollHeight-a.innerHeight);
-      lock=true; b.scrollTo(0,r*(b.document.documentElement.scrollHeight-b.innerHeight));
+      const b=frames[1-i].contentWindow;
+      const r=w.scrollY/Math.max(1,w.document.documentElement.scrollHeight-w.innerHeight);
+      lock=true; b.scrollTo({top:r*(b.document.documentElement.scrollHeight-b.innerHeight),behavior:'instant'});
       requestAnimationFrame(()=>lock=false);
     },{passive:true});
   }catch(_){$('sync').closest('label').hidden=true}
-}));
+}
+// Fast hosts can finish loading an iframe before this script runs, so hook now as well as on load.
+frames.forEach((f,i)=>{f.addEventListener('load',()=>hook(f,i));if(f.contentDocument?.readyState==='complete')hook(f,i)});
 
 new ResizeObserver(layout).observe(viewer);
 setMode('slider');
